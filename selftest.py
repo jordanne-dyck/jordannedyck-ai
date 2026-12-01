@@ -2992,6 +2992,105 @@ spec_cr, cases_cr, _mt = CR.load()
 check("coverage counts the timeline cases",
       {c["id"] for c in spec_cr["timeline_cases"]} <= {c["id"] for c in cases_cr}, True)
 
+# ── The ledger lint (plan S0.6): every figure in a chunk, FIXED_LEAD or CORE POSITIONING has a row ──
+import contextlib, io, shutil, tempfile
+_spec_ll = importlib.util.spec_from_file_location("ledger_lint", R.HERE / "scripts" / "ledger_lint.py")
+LL = importlib.util.module_from_spec(_spec_ll)
+_spec_ll.loader.exec_module(LL)
+_LL_MD = ("---\ntitle: Fixture Project\n---\n\n<!--chunk:start-->\n```yaml\nchunk_id: fix-001\n```\n"
+          "Cut ticket time by 25% across 300 stores.\n\nRevenue reached $12M in year two.\n"
+          "<!--chunk:end-->\n\n<!--chunk:start-->\n```yaml\nchunk_id: fix-002\n```\n"
+          "The 25% cut held, per the Widget 42 dashboard.\n<!--chunk:end-->\n")
+_LL_LEDGER = {
+    "rows": [
+        {"id": "tickets-25", "value": "25%", "verified": "yes",
+         "sources": [{"chunk": "fix-001", "quote": "Cut ticket time by 25% across 300 stores."},
+                     {"chunk": "fix-002", "quote": "The 25% cut held"}],
+         "engine": {"fixed_lead": "states it: \"25% faster\"", "core_positioning": "does not state it"}},
+        {"id": "stores-300", "value": "300", "verified": "yes",
+         "sources": [{"chunk": "fix-001", "quote": "Cut ticket time by 25% across 300 stores."}]},
+        {"id": "revenue-12m", "value": "$12M", "verified": "yes",
+         "sources": [{"chunk": "fix-001", "quote": "Revenue reached $12M in year two."}]},
+    ],
+    "not_a_claim": [{"chunk": "fix-002", "figure": "42", "reason": "product name"}],
+}
+_LL_ENGINE = {"FIXED_LEAD": "She cut ticket time 25% faster.", "CORE POSITIONING": "No figures here."}
+with tempfile.TemporaryDirectory() as td:
+    kb_ll = Path(td) / "knowledge-base"
+    (kb_ll / "projects").mkdir(parents=True)
+    (kb_ll / "projects" / "fixture.md").write_text(_LL_MD, encoding="utf-8")
+    chunks_ll = LL.load_chunks(kb_ll)
+    check("ledger lint: chunks come from the indexer's chunker",
+          [(c, f.replace("\\", "/")) for c, f, _t in chunks_ll],
+          [("fix-001", "knowledge-base/projects/fixture.md"), ("fix-002", "knowledge-base/projects/fixture.md")])
+    f_ll, n_ll = LL.lint(chunks_ll, _LL_LEDGER, _LL_ENGINE)
+    check("ledger lint: clean fixture has no finding, and counts each kind",
+          # fix-001: 001, 25%, 300, $12M; fix-002: 002, 25%, 42; FIXED_LEAD: 25%
+          (f_ll, n_ll), ([], {"figures": 8, "own id": 2, "row": 5, "not a claim": 1}))
+
+    def ll_one(chunks, ledger, engine):
+        f, _ = LL.lint(chunks, ledger, engine)
+        return [(x["chunk"], x["figure"], x["sentence"], x["why"].split(":")[0]) for x in f]
+
+    # Seeded fault 1: one figure changed in a chunk.
+    (kb_ll / "projects" / "fixture.md").write_text(_LL_MD.replace("$12M", "$13M"), encoding="utf-8")
+    check("ledger lint: a changed chunk figure is caught with its chunk and sentence",
+          ll_one(LL.load_chunks(kb_ll), _LL_LEDGER, _LL_ENGINE),
+          [("fix-001", "$13M", "Revenue reached $13M in year two.", "no ledger row")])
+    # Seeded fault 2: one row deleted. 300 sits in a sentence tickets-25 quotes, which does not cover it.
+    cut_ll = {**_LL_LEDGER, "rows": [r for r in _LL_LEDGER["rows"] if r["id"] != "stores-300"]}
+    check("ledger lint: a deleted row is caught, though another row quotes the sentence",
+          ll_one(chunks_ll, cut_ll, _LL_ENGINE),
+          [("fix-001", "300", "Cut ticket time by 25% across 300 stores.",
+            "quoted in a sentence by tickets-25, but no row's value is this figure")])
+    # Seeded fault 3: a figure added to a copy of FIXED_LEAD.
+    check("ledger lint: a figure added to FIXED_LEAD is caught",
+          ll_one(chunks_ll, _LL_LEDGER, {**_LL_ENGINE, "FIXED_LEAD": _LL_ENGINE["FIXED_LEAD"] + " Grew traffic 9x."}),
+          [("FIXED_LEAD", "9x", "Grew traffic 9x.", "no ledger row")])
+    check("ledger lint: an engine figure whose row does not say the engine states it is caught",
+          ll_one(chunks_ll, _LL_LEDGER, {**_LL_ENGINE, "CORE POSITIONING": "Revenue of $12M."}),
+          [("CORE POSITIONING", "$12M", "Revenue of $12M.", "rows with this value do not say core_positioning states it")])
+    struck_ll = {**_LL_LEDGER, "rows": [{**r, "verified": "struck"} if r["id"] == "revenue-12m" else r
+                                        for r in _LL_LEDGER["rows"]]}
+    check("ledger lint: a struck row covers nothing",
+          ll_one(chunks_ll, struck_ll, _LL_ENGINE),
+          [("fix-001", "$12M", "Revenue reached $12M in year two.", "only struck rows quote it here")])
+    nonac_ll = {**_LL_LEDGER, "not_a_claim": []}
+    check("ledger lint: without its not_a_claim entry, a product-name number is a finding",
+          [x[:2] for x in ll_one(chunks_ll, nonac_ll, _LL_ENGINE)], [("fix-002", "42")])
+    unlisted_ll = {**_LL_LEDGER, "rows": [{**r, "sources": r["sources"][:1]} if r["id"] == "tickets-25" else r
+                                          for r in _LL_LEDGER["rows"]]}
+    check("ledger lint: a row with the value that does not list the chunk does not cover it",
+          ll_one(chunks_ll, unlisted_ll, _LL_ENGINE),
+          [("fix-002", "25%", "The 25% cut held, per the Widget 42 dashboard.",
+            "no row lists this chunk with it; rows with this value")])
+
+    # The command line: exit 1 on a finding, 0 when clean, 2 when the ledger is missing.
+    (kb_ll / "projects" / "fixture.md").write_text(_LL_MD, encoding="utf-8")
+    real_engine_texts = LL.engine_texts
+    LL.engine_texts = lambda: _LL_ENGINE
+    try:
+        import yaml as _yaml_ll
+        (kb_ll / "facts.yaml").write_text(_yaml_ll.safe_dump(cut_ll), encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()) as out_ll:
+            rc1 = LL.main(["--kb", str(kb_ll)])
+        check("ledger lint CLI: exit 1 and the line printed",
+              (rc1, "NO ROW" in out_ll.getvalue(), "Cut ticket time by 25% across 300 stores." in out_ll.getvalue()),
+              (1, True, True))
+        (kb_ll / "facts.yaml").write_text(_yaml_ll.safe_dump(_LL_LEDGER), encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc0 = LL.main(["--kb", str(kb_ll)])
+        (kb_ll / "facts.yaml").unlink()
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc2 = LL.main(["--kb", str(kb_ll)])
+        check("ledger lint CLI: exit 0 clean, 2 with no ledger", (rc0, rc2), (0, 2))
+    finally:
+        LL.engine_texts = real_engine_texts
+_eng_ll = LL.engine_texts()
+check("ledger lint: CORE POSITIONING is found in the real system prompt",
+      (len(_eng_ll["CORE POSITIONING"]) > 200, _eng_ll["FIXED_LEAD"] == __import__("engine.fixed").fixed.FIXED_LEAD),
+      (True, True))
+
 # Local only: the web repo is not checked out in CI.
 route =R.HERE.parent / "jordannedyck-ai-web" / "app" / "api" / "chat" / "route.ts"
 if route.exists():
