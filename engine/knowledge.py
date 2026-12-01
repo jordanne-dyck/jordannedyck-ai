@@ -60,12 +60,16 @@ def format_context(results, truncate=None, source_format=SOURCE_FORMAT):
                 f"{shown}{tail}\n"
                 f"</document>"
             )
+        # similarity None: an unranked chunk (the harness's whole-record arm E,
+        # read from the index files). The context text does not use either score.
+        sim = r["similarity"]
+        score = r.get("score", sim)
         meta.append({
             "chunk_id": r["metadata"].get("chunk_id"),
             "filename": r["metadata"].get("filename"),
             "priority": r["metadata"].get("context_priority"),
-            "similarity": round(r["similarity"], 4),
-            "score": round(r.get("score", r["similarity"]), 4),
+            "similarity": None if sim is None else round(sim, 4),
+            "score": None if score is None else round(score, 4),
             "chars_total": len(content),
             "chars_shown": len(shown),
             "pct_shown": round(100 * len(shown) / len(content), 1),

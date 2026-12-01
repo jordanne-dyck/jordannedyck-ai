@@ -1141,6 +1141,41 @@ def main_multiturn(args, spec, client):
                                scope="partial" if args.only else "full")
 
 
+def select_arms(spec, arm_arg=None):
+    """The arms a run answers on, in order. No --arm: every arm without opt_in
+    (A and B, as before the context arms existed). --arm takes a comma list of
+    any arms in eval_set.json, so the context test can name B,C,D,E,F,G."""
+    every = spec["arms"]
+    if not arm_arg:
+        return {k: v for k, v in every.items() if not v.get("opt_in")}
+    want = [s.strip().upper() for s in arm_arg.split(",") if s.strip()]
+    unknown = [a for a in want if a not in every]
+    if unknown:
+        raise SystemExit(f"--arm: no arm {', '.join(unknown)} in eval_set.json (arms: {', '.join(every)})")
+    return {a: every[a] for a in dict.fromkeys(want)}
+
+
+def needs_files(arm):
+    """True for an arm built from the index files or the ledger (arms.py)."""
+    return bool(arm.get("context") or arm.get("facts"))
+
+
+def estimate_arms(arms, questions, runs_of, sources):
+    """[(arm id, answers, usd per answer, usd)]. Per answer: EST_ANSWER_USD, the
+    measured arm-B figure, plus the context this arm adds beyond B's 5 chunks at
+    the input price, at 4 characters a token. Rough; output is taken as B's."""
+    import arms as ARMS
+    rows = []
+    for k, arm in arms.items():
+        n = sum(runs_of(q) for q in questions)
+        added = 0.0
+        if needs_files(arm) or arm.get("n_results", 5) != 5:
+            added = ARMS.extra_chars(arm, sources) / ARMS.CHARS_PER_TOKEN * COST_PER_1M_IN / 1e6
+        per = EST_ANSWER_USD + added
+        rows.append((k, n, per, n * per))
+    return rows
+
+
 def estimate_multiturn(cases, reps, raw_search):
     """(answers, rewrites, usd) for --multiturn --estimate. Forged turns are not
     generated; a rewrite runs on every generated turn that has history."""
@@ -1158,7 +1193,13 @@ def estimate_multiturn(cases, reps, raw_search):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", choices=["A", "B"], help="run one arm only")
+    ap.add_argument("--arm", help="comma-separated arms from eval_set.json, e.g. B or B,C,D,E,F,G. "
+                                  "Default: the arms without opt_in (A and B)")
+    ap.add_argument("--faiss-dir", default=os.getenv("FAISS_DIR") or str(HERE / "faiss_db"),
+                    help="index files arm E reads and the estimate measures (default FAISS_DIR, "
+                         "else faiss_db/ here). Must be the index api_server.py serves")
+    ap.add_argument("--facts", default=None,
+                    help="fact ledger arms F and G read (default knowledge-base/facts.yaml here)")
     ap.add_argument("--set", dest="case_set", choices=list(CASE_SETS), default="core",
                     help="core = the 34-question series (default); theme, additive and timeline are "
                          "held outside it and write to their own results file")
@@ -1225,7 +1266,17 @@ def main():
             sys.exit(f"--only: the site answers {', '.join(fixed)} without the model; "
                      f"run_e2e.py --set timeline checks them.")
         questions = [q for q in questions if not q.get("fixed_lead")]
-    arms = {k: v for k, v in spec["arms"].items() if not args.arm or k == args.arm}
+    arms = select_arms(spec, args.arm)
+    if args.arm and (args.corrective or args.timeline or args.multiturn or args.probe):
+        # Each of these sets its own arms; --arm was silently ignored with them before.
+        sys.exit("--arm runs on its own: not with --corrective, --timeline, --multiturn or --probe")
+    import arms as ARMS
+    for k, arm in arms.items():
+        try:
+            ARMS.check_spec(k, arm, SOURCE_FORMAT)
+        except ValueError as e:
+            sys.exit(str(e))
+    sources = ARMS.Sources(args.faiss_dir, Path(args.facts) if args.facts else ARMS.LEDGER)
     if args.corrective:
         arms = {"B": spec["arms"]["B"],
                 "C": {**spec["arms"]["B"], "name": "corrective", "corrective": True}}
@@ -1249,6 +1300,21 @@ def main():
               f"Already-recorded rows in {out.name}{' (exists)' if out.exists() else ''} are skipped "
               f"and not counted here. Nothing was called.")
         return
+    if args.estimate and any(a.get("opt_in") for a in arms.values()):
+        try:
+            rows = estimate_arms(arms, questions, runs_of, sources)
+        except FileNotFoundError as e:
+            sys.exit(f"--estimate: {e.filename} not found. The context arms are measured on the index "
+                     f"files and the ledger: pass --faiss-dir and --facts.")
+        print(f"--set {args.case_set}: {len(questions)} questions, reps {args.reps}, "
+              f"index files {sources.index()[1]} ({args.faiss_dir})"
+              + (f", ledger {sources.ledger()['version']}" if any(a.get("facts") for a in arms.values()) else ""))
+        for k, n, per, usd in rows:
+            print(f"  arm {k} {arms[k]['name']:<13} {n:>4} answers x ${per:.4f} = ${usd:.2f}")
+        print(f"estimated ${sum(r[3] for r in rows):.2f} ({MODEL}; ${EST_ANSWER_USD}/answer is arm B from the "
+              f"2026-10-22 runs, plus each arm's added context at 4 characters a token); no judge. "
+              f"Already-recorded rows in {out.name} are skipped and not counted here. Nothing was called.")
+        return
     if args.estimate:
         n = sum(len(arms) * runs_of(q) for q in questions)
         n_c = sum(runs_of(q) for q in questions) if "C" in arms else 0
@@ -1268,6 +1334,22 @@ def main():
     except urllib.error.URLError as e:
         sys.exit(f"FAILED: cannot reach {SEARCH_URL} ({e.reason}).\n"
                  f"Start it first:  venv\\Scripts\\python.exe api_server.py")
+
+    # The context arms' files, loaded before any answer is paid for. Arm E must
+    # read the index /search serves, or E and the other arms answer from two records.
+    try:
+        if any(a.get("context") == "index" for a in arms.values()):
+            files_version = sources.index()[1]
+            if files_version != LAST_INDEX_VERSION:
+                sys.exit(f"FAILED: arm E reads index {files_version} from {args.faiss_dir}, "
+                         f"but /search serves {LAST_INDEX_VERSION}. Pass the --faiss-dir it loaded.")
+            print(f"arm E: {len(sources.index()[0])} chunks from {args.faiss_dir} ({files_version})")
+        if any(a.get("facts") for a in arms.values()):
+            led = sources.ledger()
+            print(f"arms F/G: ledger {sources.ledger_path} ({led['version']}): {len(led['ids'])} facts "
+                  f"in the sheet, scope lines for {len(led['scopes'])} files")
+    except FileNotFoundError as e:
+        sys.exit(f"FAILED: {e.filename} not found. Pass --faiss-dir and --facts.")
 
     if not os.getenv("OPENAI_API_KEY"):
         sys.exit("FAILED: OPENAI_API_KEY not set. Run from the folder containing .env")
@@ -1314,6 +1396,9 @@ def main():
                                                   "similarity": round(r["similarity"], 4)}
                                                  for r in first[:arm["n_results"]]]}
                     print(f"    rewrite {rw['status']} +{added_ms}ms -> {rw['query'][:80]!r}", flush=True)
+                elif needs_files(arm):
+                    context, retrieved, extra = ARMS.build(arm, q["q"], fetch_results, sources, SOURCE_FORMAT)
+                    gen = generate(client, q["q"], context)
                 else:
                     context, retrieved = search_experience(q["q"], arm["n_results"], arm["truncate"])
                     gen = generate(client, q["q"], context)
@@ -1326,13 +1411,16 @@ def main():
                          if not k.startswith("_") and v is False]
                 status = "ok" if not fails else "FAIL " + ",".join(f.split("_")[0] for f in fails)
                 shown = [f"{r['pct_shown']:.0f}%" for r in retrieved]
+                if len(retrieved) > 20:  # arm E: the whole record
+                    chunks, shown = f"all {len(retrieved)} in index order", shown[:0]
+                else:
+                    chunks = ",".join(str(r["chunk_id"]) for r in retrieved)
                 print(f"    {status:<28} {gen['latency_s']}s (first token {gen['ttft_s']}s)  "
-                      f"chunks={','.join(str(r['chunk_id']) for r in retrieved)}  "
-                      f"visible={','.join(shown)}", flush=True)
+                      f"chunks={chunks}  visible={','.join(shown) or '-'}", flush=True)
 
                 results.append({
                     "id": q["id"], "case_set": args.case_set, "tag": q["tag"], "req": q.get("req", []),
-                    "arm": arm_id, "model": MODEL, "run": run, "question": q["q"],
+                    "arm": arm_id, "arm_name": arm["name"], "model": MODEL, "run": run, "question": q["q"],
                     "expect": q.get("expect", []),
                     "prompt_version": PROMPT_VERSION, "source_format": SOURCE_FORMAT,
                     "retrieved": retrieved, "index_version": LAST_INDEX_VERSION,

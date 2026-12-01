@@ -1084,6 +1084,11 @@
   },
   "arms": {
     "A": { "name": "500-char cut", "n_results": 5, "truncate": 500,  "note": "P0 scorer live, P1 window NOT applied. Against the 09-10 baseline this isolates P0." },
-    "B": { "name": "unclipped",    "n_results": 5, "truncate": null, "note": "P0 scorer live, P1 window applied. Differs from A by truncation ONLY. NB n_results is 5, not the 8 used on 09-10 - do not compare this arm B to that arm B." }
+    "B": { "name": "unclipped",    "n_results": 5, "truncate": null, "note": "P0 scorer live, P1 window applied. Differs from A by truncation ONLY. NB n_results is 5, not the 8 used on 09-10 - do not compare this arm B to that arm B." },
+    "C": { "name": "10 chunks",    "n_results": 10, "truncate": null, "opt_in": true, "note": "Context test (plan S2.1/S2.2). Arm B with 10 chunks. Runs only when named in --arm." },
+    "D": { "name": "20 chunks",    "n_results": 20, "truncate": null, "opt_in": true, "note": "Context test. Arm B with 20 chunks, the most /search returns. Runs only when named in --arm." },
+    "E": { "name": "whole record", "context": "index", "truncate": null, "opt_in": true, "note": "Context test. Every chunk, read from documents.pkl and metadatas.pkl in index order, no ranking (arms.py). Runs only when named in --arm." },
+    "F": { "name": "fact sheet",   "n_results": 5, "truncate": null, "facts": "sheet", "opt_in": true, "note": "Context test. Arm B's 5 chunks, then the verified fact sheet from knowledge-base/facts.yaml (arms.py). Runs only when named in --arm." },
+    "G": { "name": "scope lines",  "n_results": 5, "truncate": null, "facts": "scope", "opt_in": true, "note": "Context test. Arm B's 5 chunks, each project chunk with company, role, dates and status from the ledger's header rows (arms.py). Runs only when named in --arm." }
   }
 }

@@ -1371,16 +1371,26 @@ with _tf.TemporaryDirectory() as _jd:
     jd = Path(_jd)
     (jd / "faiss").mkdir()
     (jd / "faiss" / "documents.pkl").write_bytes(_pk.dumps([d for d, _ in JR_CHUNKS]))
-    (jd / "faiss" / "metadatas.pkl").write_bytes(_pk.dumps([{"chunk_id": i} for _, i in JR_CHUNKS]))
+    (jd / "faiss" / "metadatas.pkl").write_bytes(_pk.dumps(
+        [{"chunk_id": "kb-001", "filename": "knowledge-base\\projects\\widget.md", "title": "Widget"},
+         {"chunk_id": "kb-002", "filename": "knowledge-base\\projects\\gadget.md", "title": "Gadget"}]))
+    # The fact ledger whole mode reads the project headers from: one usable header row
+    # (Widget), one struck (Gadget), so Gadget gets no line.
+    (jd / "facts.yaml").write_text(json.dumps({"rows": [
+        {"id": "header-widget", "verified": True, "employer": "Acme", "role": "Lead", "period": "2019",
+         "status": "shipped", "sources": [{"file": "knowledge-base/projects/widget.md"}]},
+        {"id": "header-gadget", "verified": "struck", "employer": "Acme", "role": "Owner", "period": "2020",
+         "status": "n/a", "sources": [{"file": "knowledge-base/projects/gadget.md"}]}]}), encoding="utf-8")
     (jd / "faiss" / "resume.index").write_bytes(b"stub")
     (jd / "spec.json").write_text(json.dumps(JR_SPEC), encoding="utf-8")
     (jd / "single.json").write_text(json.dumps(JR_SINGLE), encoding="utf-8")
     (jd / "e2e_mt.json").write_text(json.dumps(JR_E2E_MT), encoding="utf-8")
     def jr_args(*extra, files=("single.json",)):
         return JR.parse_args([str(jd / f) for f in files] + ["--model", "gpt-4o-mini", "--eval-set", str(jd / "spec.json"),
-                             "--faiss-dir", str(jd / "faiss"), "--out-dir", str(jd / "out"), *extra])
+                             "--faiss-dir", str(jd / "faiss"), "--out-dir", str(jd / "out"),
+                             "--headers", str(jd / "facts.yaml"), *extra])
     def jr_jobs(args, file):
-        args.index, args.ledger_text = None, (args.ledger.read_text(encoding="utf-8") if args.ledger else None)
+        JR.load_record(args, out=lambda *a: None)  # as run() builds it
         return JR.prepare(args, JR_SPEC, jd / file, out=lambda *a: None)[0]
 
     single = jr_jobs(jr_args("--mode", "whole"), "single.json")
@@ -1404,6 +1414,40 @@ with _tf.TemporaryDirectory() as _jd:
     check("ledger mode: the ledger, then only the answer's retrieved chunks (text from the index for run_eval rows)",
           [m in led[0]["messages"][1]["content"] for m in ("[ledger]\nfact: the Widget", "[kb-001]", "[kb-002]")],
           [True, True, False])
+
+    # Project headers in whole mode (2026-12-01, S2.1): the indexer leaves a project file's
+    # header (role, dates, status) out of its chunks, so whole mode adds it from the ledger.
+    whole_rec = single[0]["messages"][1]["content"]
+    rec = whole_rec[whole_rec.index("RECORD:"):whole_rec.index("RULES TO APPLY:")]
+    print("  whole-mode record, from the headers to the second chunk:\n"
+          + rec[rec.index("[project headers]"):rec.index("[kb-002]")])
+    check("whole mode: the project headers sit after positioning and before the chunks",
+          [rec.index(m) for m in ("[positioning]", "[project headers]", "[kb-001]")] ==
+          sorted(rec.index(m) for m in ("[positioning]", "[project headers]", "[kb-001]")), True)
+    check("whole mode: one line per usable header row, under the file's title; a struck row gives none",
+          rec[rec.index("[project headers]"):rec.index("[kb-001]")].strip().splitlines(),
+          ["[project headers]", JR.HEADERS_NOTE, "- Widget: company Acme; role Lead; dates 2019; status shipped"])
+    hargs = jr_args("--mode", "whole")
+    hlines = []
+    JR.load_record(hargs, out=hlines.append)
+    check("whole mode: the record label names the headers file and its hash",
+          (hargs.record_label["headers"], len(hargs.record_label["headers_sha256"])), (str(jd / "facts.yaml"), 12))
+    check("whole mode names the project files the ledger gives no header for",
+          hlines[-1].endswith("project files with none: knowledge-base/projects/gadget.md"), True)
+    bare = jr_jobs(jr_args("--mode", "whole", "--no-headers"), "single.json")
+    check("--no-headers: the record as S1.1 built it, the same text less the headers block",
+          ("[project headers]" in bare[0]["messages"][1]["content"],
+           bare[0]["messages"][1]["content"] == whole_rec.replace(
+               rec[rec.index("[project headers]"):rec.index("[kb-001]")], "")),
+          (False, True))
+    check("ledger mode has no headers block: the ledger holds them", "[project headers]" in led[0]["messages"][1]["content"], False)
+    try:
+        JR.load_record(jr_args("--mode", "whole", "--headers", str(jd / "missing.yaml")), out=lambda *a: None)
+        no_headers = None
+    except SystemExit as e:
+        no_headers = str(e)[:60]
+    check("whole mode stops when the headers file is missing, rather than judging without it",
+          no_headers, f"STOP: {jd / 'missing.yaml'} not found. Whole mode reads"[:60])
 
     shown = "\n".join(m["content"] for j in single + mt + led for m in j["messages"])
     check("the judge's input holds no known_failures, allowed, note or unlisted-field text",
@@ -3009,6 +3053,128 @@ with tempfile.TemporaryDirectory() as td:
               found["e2e_multiturn"]["source"], "eval_e2e_multiturn_dev_new.json")
     finally:
         G.HERE = real_here
+print("\n--- context arms C to G (plan S2.1) ---")
+# arms.py builds what the answering model reads in each arm of the context test.
+# Synthetic index and ledger here, so CI runs it; the real files are checked
+# below only where they exist (local).
+import pickle, yaml
+import arms as ARMS
+from engine.citations import strip_citations as _strip
+_spec_arms = json.loads(R.EVAL_SET.read_text(encoding="utf-8"))
+check("arm B is still the site's setting: 5 chunks, unclipped, not opt-in",
+      {k: _spec_arms["arms"]["B"].get(k) for k in ("n_results", "truncate", "opt_in")},
+      {"n_results": 5, "truncate": None, "opt_in": None})
+check("no --arm runs A and B only, as before the context arms", list(R.select_arms(_spec_arms)), ["A", "B"])
+check("--arm takes a list, in the order given", list(R.select_arms(_spec_arms, "b, F,C")), ["B", "F", "C"])
+check("each context arm's depth", {k: _spec_arms["arms"][k].get("n_results") for k in "CDEFG"},
+      {"C": 10, "D": 20, "E": None, "F": 5, "G": 5})
+try:
+    R.select_arms(_spec_arms, "B,Z"); _arm_err = None
+except SystemExit as e:
+    _arm_err = str(e)
+check("--arm refuses an arm eval_set.json does not have", _arm_err,
+      "--arm: no arm Z in eval_set.json (arms: A, B, C, D, E, F, G)")
+for _k in "ABCDEFG":
+    ARMS.check_spec(_k, _spec_arms["arms"][_k], "labelled")
+try:
+    ARMS.check_spec("F", _spec_arms["arms"]["F"], "document"); _fmt_err = None
+except ValueError as e:
+    _fmt_err = str(e)
+check("F refuses the document layout", _fmt_err, "arm F builds the labelled layout only, not --source-format document")
+
+def _arm_chunk(cid, fname, text):
+    return {"content": text, "similarity": 0.5, "score": 0.03,
+            "metadata": {"chunk_id": cid, "filename": fname, "title": f"Title {cid}"}}
+_arm_docs = [_arm_chunk(f"exp-{i:03d}", "knowledge-base\\experience\\x.md", f"Experience text {i}.") for i in range(1, 13)] \
+          + [_arm_chunk(f"proj-a-{i:03d}", "knowledge-base\\projects\\a.md", f"Project A text {i}.") for i in range(1, 11)]
+_arm_ledger = {"rows": [
+    {"id": "fact-yes", "statement": "She led  X.\n It grew 30%.", "verified": True},
+    {"id": "fact-corr", "statement": "Y is a prototype.", "verified": "corrected"},
+    {"id": "fact-struck", "statement": "STRUCK LINE", "verified": "struck"},
+    {"id": "fact-flagged", "statement": "FLAGGED LINE", "verified": True, "flag": "RULING NEEDED"},
+    {"id": "header-a", "statement": "Header A.", "verified": True, "employer": "DECIEM", "role": "Product Lead",
+     "period": "2023 - 2025", "status": "shipped", "sources": [{"file": "knowledge-base/projects/a.md"}]},
+    {"id": "header-b", "statement": "Header B.", "verified": "struck", "employer": "DECIEM", "role": "R",
+     "period": "2020", "status": "n/a", "sources": [{"file": "knowledge-base/projects/b.md"}]},
+], "not_a_claim": []}
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    (td / "documents.pkl").write_bytes(pickle.dumps([d["content"] for d in _arm_docs]))
+    (td / "metadatas.pkl").write_bytes(pickle.dumps([d["metadata"] for d in _arm_docs]))
+    (td / "resume.index").write_bytes(b"not a real index")
+    (td / "facts.yaml").write_text(yaml.safe_dump(_arm_ledger), encoding="utf-8")
+    src = ARMS.Sources(td, td / "facts.yaml")
+    _fetched = []
+    def _arm_fetch(q, n):
+        _fetched.append(n)
+        order = [d for d in _arm_docs if d["metadata"]["chunk_id"].startswith("proj")][:3] \
+              + [d for d in _arm_docs if d["metadata"]["chunk_id"].startswith("exp")]
+        return order[:n]
+    _ids = lambda ctx: re.findall(r"\*\*Id\*\*: (\S+)", ctx)
+
+    ctx_b, ret_b, ex_b = ARMS.build(_spec_arms["arms"]["B"], "q", _arm_fetch, src)
+    ctx_c, ret_c, ex_c = ARMS.build(_spec_arms["arms"]["C"], "q", _arm_fetch, src)
+    print(f"  C ids: {_ids(ctx_c)}")
+    check("C asks /search for 10 and sends 10 chunks", (_fetched[-1], len(_ids(ctx_c)), len(ret_c)), (10, 10, 10))
+    check("C's first five are B's five", _ids(ctx_c)[:5], _ids(ctx_b))
+
+    ctx_e, ret_e, ex_e = ARMS.build(_spec_arms["arms"]["E"], "q", _arm_fetch, src)
+    print(f"  E ids: {_ids(ctx_e)}\n  E extra: {ex_e}")
+    check("E holds every chunk in the index files, in index order",
+          _ids(ctx_e), [d["metadata"]["chunk_id"] for d in _arm_docs])
+    check("E records the index files' version and calls no search",
+          (ex_e, len(_fetched)), ({"context_arm": "index",
+                                   "index_files_version": __import__("retrieval").index_fingerprint(td)}, 2))
+    check("E's rows carry no similarity: nothing was ranked",
+          {(r["similarity"], r["score"]) for r in ret_e}, {(None, None)})
+
+    ctx_f, ret_f, ex_f = ARMS.build(_spec_arms["arms"]["F"], "q", _arm_fetch, src)
+    sheet = ctx_f[len(ctx_b):]
+    print(f"  F after B's context:\n{sheet}")
+    check("F is B's context, then the sheet", ctx_f.startswith(ctx_b), True)
+    check("F's sheet: rows marked yes or corrected, whitespace folded, numbered",
+          sheet.split("\n\n")[2].splitlines(),
+          ["fact-001: She led X. It grew 30%.", "fact-002: Y is a prototype.", "fact-003: Header A."])
+    check("F leaves out struck and flagged rows", ("STRUCK" in ctx_f, "FLAGGED" in ctx_f, "Header B" in ctx_f),
+          (False, False, False))
+    check("F records which ledger row each fact id is",
+          ex_f["fact_ids"], {"fact-001": "fact-yes", "fact-002": "fact-corr", "fact-003": "header-a"})
+    check("a fact id is a citation the site strips",
+          _strip("She led X. [fact-001] It grew 30%. [fact-001, exp-002]"), "She led X. It grew 30%.")
+
+    ctx_g, ret_g, ex_g = ARMS.build(_spec_arms["arms"]["G"], "q", _arm_fetch, src)
+    print(f"  G context, first 400 chars:\n{ctx_g[:400]}")
+    check("G adds a scope line to each project chunk and to no other",
+          (ctx_g.count("**Scope**:"), sorted(ex_g["scoped"])), (3, ["proj-a-001", "proj-a-002", "proj-a-003"]))
+    check("G's scope line sits under the chunk's title",
+          "**Id**: proj-a-001\n**Title**: Title proj-a-001\n"
+          "**Scope**: company DECIEM; role Product Lead; dates 2023 - 2025; status shipped\n\nProject A text 1." in ctx_g, True)
+    check("G otherwise sends B's context unchanged", ctx_g.replace(
+        "**Scope**: company DECIEM; role Product Lead; dates 2023 - 2025; status shipped\n", ""), ctx_b)
+    check("a struck header row gives no scope line", "knowledge-base/projects/b.md" in src.ledger()["scopes"], False)
+
+    est = R.estimate_arms({k: _spec_arms["arms"][k] for k in "BCE"}, [{"id": "X"}, {"id": "Y"}], lambda q: 3, src)
+    mean = sum(len(d["content"]) for d in _arm_docs) / len(_arm_docs)
+    print(f"  estimate rows: {est}")
+    check("estimate: B is the measured per-answer figure, 6 answers", (est[0][1], est[0][2]), (6, R.EST_ANSWER_USD))
+    check("estimate: C adds 5 mean chunks at the input price",
+          round(est[1][2], 9), round(R.EST_ANSWER_USD + 5 * mean / 4 * R.COST_PER_1M_IN / 1e6, 9))
+    check("estimate: E adds the whole record less B's 5 chunks",
+          round(est[2][2], 9), round(R.EST_ANSWER_USD + (sum(len(d["content"]) for d in _arm_docs) - 5 * mean)
+                                     / 4 * R.COST_PER_1M_IN / 1e6, 9))
+
+# Local only: the index and the ledger are not in git.
+_real_faiss, _real_ledger = R.HERE / "faiss_db", R.HERE / "knowledge-base" / "facts.yaml"
+if _real_faiss.exists() and _real_ledger.exists():
+    real = ARMS.Sources(_real_faiss, _real_ledger)
+    _metas = pickle.loads((_real_faiss / "metadatas.pkl").read_bytes())
+    ctx_e, _r, _x = ARMS.build(_spec_arms["arms"]["E"], "q", None, real)
+    check("E on the real index holds every chunk id (local)",
+          (len(_ids(ctx_e)), set(_ids(ctx_e))), (len(_metas), {m["chunk_id"] for m in _metas}))
+    rows_real = real.ledger()["rows"]
+    check("F's sheet on the real ledger: one line per usable row (local)",
+          len(real.ledger()["ids"]), sum(ARMS.usable(r) for r in rows_real))
+
 import coverage_report as CR
 spec_cr, cases_cr, _mt = CR.load()
 check("coverage counts the timeline cases",
