@@ -24,7 +24,7 @@ This repo holds the Python side: the knowledge-base indexer, the answer engine s
 
 ```mermaid
 flowchart LR
-    KB["Knowledge base<br/>Markdown, ~150 chunks"] --> EMB["embed_knowledge_faiss.py"]
+    KB["Knowledge base<br/>Markdown, ~160 chunks"] --> EMB["embed_knowledge_faiss.py"]
     EMB --> IDX[("FAISS index")]
     V["Visitor question"] --> SITE["Site route<br/>input checks, signed turns"]
     SITE --> RW["/chat, engine/<br/>query rewrite: gpt-4o-mini, follow-ups only"]

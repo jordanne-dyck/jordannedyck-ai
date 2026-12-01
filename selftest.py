@@ -2199,6 +2199,28 @@ for name, fact in [
     if fact not in readme:
         print(f"      expected text: {fact!r}")
 
+# EVALS.md states the same counts. It still said 108 and 30 after X31 and
+# X32 because only the README was checked (S0.9, 2026-12-01).
+import collections
+evals_md = (R.HERE / "EVALS.md").read_text(encoding="utf-8")
+n_total = n_core + n_reg + n_mt + n_theme + n_tl
+ft_counts = collections.Counter(c.get("failure_type") for c in spec["additive_cases"])
+for name, fact in [
+    ("total case count", f"holds {n_total} cases"),
+    ("total in the summary", f"- {n_total} eval cases"),
+    ("core case count", f"- {n_core} core questions"),
+    ("regression case count", f"- {n_reg} regression cases"),
+    ("multi-turn count", f"- {n_mt} multi-turn conversations"),
+    ("role-theme count", f"- {n_theme} role-theme cases"),
+    ("timeline count", f"- {n_tl} career timeline cases"),
+    ("failure-typed count", f"All {n_reg} carry a type"),
+    ("F01 count", f"the answer claims more than the sources support | {ft_counts['F01']} |"),
+    ("F12 count", f"the knowledge base itself implies something false | {ft_counts['F12']} |"),
+]:
+    check(f"EVALS.md states {name}", fact in evals_md, True)
+    if fact not in evals_md:
+        print(f"      expected text: {fact!r}")
+
 # Resume keeps only rows from this prompt, source format and model (R-20261104-05:
 # the 09b85beb baseline kept 9 arm-B rows from ff4d5612 because the key was id, arm, run).
 print("\n--- resume ignores rows from another prompt ---")

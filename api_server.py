@@ -82,9 +82,11 @@ print(f"[api_server] embedding model {EMBEDDING['model']} ({EMBEDDING['dimension
 INDEX_VERSION = retrieval.index_fingerprint(FAISS_DB)
 print(f"[api_server] index_version {INDEX_VERSION}", flush=True)
 
-# The models this backend calls. 'model_missing' means the key works but one of
-# them is no longer listed (retired, or blocked for this project). Mirrors
-# REQUIRED_MODELS in jordannedyck-ai-web/lib/monitor.ts.
+# Models /health checks are still listed. 'model_missing' means the key works but
+# one of them is no longer listed (retired, or blocked for this project). Same
+# contract as REQUIRED_MODELS in jordannedyck-ai-web/lib/monitor.ts, but not the
+# same list: the web one names gpt-4o and gpt-4o-mini, this one only the
+# embedding model, although /chat now calls the answer and rewrite models too.
 REQUIRED_MODELS = (EMBEDDING["model"],)
 
 # /health key check. GET /v1/models is a list call, so it costs no tokens.

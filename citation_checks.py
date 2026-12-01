@@ -15,9 +15,9 @@ Deliberate differences from the site:
   - No PII redaction: eval questions are fixed, not visitor text.
   - Lead-in lines are joined to the claim after them before judging
     (fold_lead_ins, 2026-10-30). Mirrored in foldLeadIns() in lib/classify.ts
-    (web PR #52). Headings with no colon were added on 2026-11-01; until the
-    web side mirrors that, the two differ on headings. Brief:
-    nimbalyst-local/web-brief-judge-fold-headings-2026-11-01.md.
+    (web PR #52). Headings with no colon were added on 2026-11-01 and the web
+    side matched it the same day (HEADING_RE in lib/classify.ts, web commit
+    10baa90), so the two fold the same lines.
 """
 
 import json

@@ -3,7 +3,7 @@
 jordbot answers hiring managers' questions about my work from a knowledge base of my own record. This page shows how I test it, what the tests decided, and what I leave to human judgement.
 
 **In short**
-- 108 eval cases, 8 must-pass checks, 14 quality checks, and blind human scoring on a 5-point rubric.
+- 109 eval cases, 8 must-pass checks, 14 quality checks, and blind human scoring on a 5-point rubric.
 - The evals chose the answering model twice, found that follow-up answers cited nothing, and got a false claim taken out of the knowledge base.
 - Every comparison carries a 95% range. Most model gaps so far are inside the noise, and this page says so where they are.
 - Accuracy against my record is scored by me, blind. The automated grounding judge only weakly agrees with those scores, so it does not replace them.
@@ -18,9 +18,9 @@ About 15 of the 26 product roles I saved ask for AI shipped to production. They 
 
 ### 1. Evals
 
-**The cases.** [`eval_set.json`](eval_set.json) holds 108 cases:
+**The cases.** [`eval_set.json`](eval_set.json) holds 109 cases:
 - 34 core questions, each mapped to a requirement (R1–R15) from a Staff PM posting at Wealthsimple;
-- 30 regression cases, one per defect found;
+- 31 regression cases, one per defect found;
 - 12 multi-turn conversations;
 - 26 role-theme cases, including "What does Jordanne do?" and ten questions on how this site was built;
 - 6 career timeline cases.
@@ -53,11 +53,11 @@ Most failures named the source ("the record", "the context") instead of stating 
 
 Nine questions get none of their expected chunks in the top 5 (W04, W08, W13, W14, H03, X09, P05, P07, P12). Four gap and attack cases have nothing to retrieve and are not scored. The four newest regression cases (X20–X23) were checked on a later index and are not in this baseline. Every planned retrieval change is judged against these numbers.
 
-**Every regression case has a failure type.** All 30 carry a type from a 12-item list adapted from a RAG failure clinic:
+**Every regression case has a failure type.** All 31 carry a type from a 12-item list adapted from a RAG failure clinic:
 
 | Type | Cases |
 |---|---|
-| F01 grounding drift: the answer claims more than the sources support | 14 |
+| F01 grounding drift: the answer claims more than the sources support | 16 |
 | F12 source wording: the knowledge base itself implies something false | 9 |
 | F03 dark chunk | 3 |
 | F02 chunk boundary, F04 stale index, F09 checker miss | 1 each |
@@ -65,8 +65,8 @@ Nine questions get none of their expected chunks in the top 5 (W04, W08, W13, W1
 Most defects were overclaims, not retrieval misses. That is why prompt and knowledge-base edits came before retrieval changes. Source wording is the type that grew: 4 cases on 2026-11-02, 9 now.
 
 **Coverage against what roles ask for.** [`COVERAGE.md`](COVERAGE.md) counts cases per role theme against how many of the 26 roles ask for it:
-- under-covered: platform and API fluency (8 cases for about 12 roles, 9.9 points below its share of demand) and zero-to-one (2 cases for about 7 roles);
-- over-covered: lifecycle and loyalty (14 cases for 3 roles) and AI in production (26 cases for about 15 roles, 7.9 points above; 8 of them are build-story questions);
+- under-covered: platform and API fluency (8 cases for about 12 roles, 10.1 points below its share of demand) and zero-to-one (2 cases for about 7 roles);
+- over-covered: lifecycle and loyalty (15 cases for 3 roles) and AI in production (27 cases for about 15 roles, 8.3 points above; 8 of them are build-story questions);
 - in the Wealthsimple view, R3 and R14 have one case each.
 
 ### 2. Cost
