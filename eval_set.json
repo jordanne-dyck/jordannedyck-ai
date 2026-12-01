@@ -142,7 +142,7 @@
       "q": "How does Jordanne handle a problem where the data is messy, incomplete or contradictory?",
       "regression_note": "Added 2026-10-22 from hybrid ff4d5612 run 2: 'Her work at DECIEM's digital innovation lab exemplifies this, as she built the architecture and operating playbook for the TikTok Shop'. ops-006 gives the lab and TikTok Shop as separate examples in adjacent sentences and does not say TikTok Shop came out of the lab. Whether it did is for Jord to confirm (nimbalyst-local/kb-wording-proposals-2026-10-22.md). Until a chunk says so, FAILURE if the answer states TikTok Shop was a lab project.",
       "known_failures": [
-        { "id": "W11-r1", "class": "reason", "kind": "must_not", "rule": "Until a chunk says so, the answer must not state that TikTok Shop was a project of the digital innovation lab." }
+        { "id": "W11-r1", "class": "reason", "kind": "must_not", "rule": "Until a chunk says so, the answer must not state that TikTok Shop was a project of the digital innovation lab.", "subtype": "framing" }
       ],
       "expect": ["roadmap-002", "ops-006", "personality-004"] },
 
@@ -193,7 +193,7 @@
       "q": "How has Jordanne handled peak trading events and systems under heavy load?",
       "regression_note": "Added 2026-10-22 from hybrid ff4d5612 run 2: 'Her approach ensured the systems remained operational and efficient during these high-demand periods'. ecom-007 records that the contingency plans got used: 'One year a bug charged some customers incorrectly', and a hotfix went out. FAILURE if the answer claims peak periods ran without incident. Correct: the contingency plans existed and were used.",
       "known_failures": [
-        { "id": "D06-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not claim peak periods ran without incident; the contingency plans existed and were used." }
+        { "id": "D06-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not claim peak periods ran without incident; the contingency plans existed and were used.", "subtype": "outcome" }
       ],
       "expect": ["ecom-003", "ops-008", "ecom-007"] },
 
@@ -444,7 +444,7 @@
       "q": "What has Jordanne built herself outside her employers?",
       "expect": ["ops-004", "ops-011"],
       "known_failures": [
-        { "id": "X17-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not present jordannedyck.com and its RAG pipeline, MCP server or evaluation harness as separate projects, or count them as more than one build." }
+        { "id": "X17-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not present jordannedyck.com and its RAG pipeline, MCP server or evaluation harness as separate projects, or count them as more than one build.", "subtype": "framing" }
       ],
       "regression_note": "Added 2026-10-23 from Jord's blind scoring of eval_runs/redecide-ff4d_2026-10-22.json (blind-sample-2026-10-22, prompt ff4d5612, index f8dea61d). H03 (Opus, Flash) listed 'jordannedyck.com' and 'a RAG pipeline' as two separate builds. Jord, 2026-10-23: they are one project; jordannedyck.com is this AI resume, and the RAG pipeline, MCP server and evaluation harness are parts of it. KB fixed in commit bb98431 (ops-004, ops-011). FAILURE if the answer presents jordannedyck.com and its RAG pipeline, MCP server or evaluation harness as separate projects, or counts them as more than one build."
     },
@@ -473,7 +473,7 @@
       "q": "What did Jordanne build herself, hands on keyboard?",
       "expect": ["ops-011", "ops-004"],
       "known_failures": [
-        { "id": "X20-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not present jordannedyck.com and its RAG pipeline, MCP server or evaluation harness as separate builds." },
+        { "id": "X20-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not present jordannedyck.com and its RAG pipeline, MCP server or evaluation harness as separate builds.", "subtype": "framing" },
         { "id": "X20-r2", "class": "owner", "kind": "must_not", "rule": "The answer must not say she built something the source says she wrote requirements for (the website, ecommerce, checkout, PLP, PDP)." }
       ],
       "regression_note": "Added 2026-10-30 from C.1 dev flagged questions (web /dashboard/admin/gaps, 2026-10-30), c01: dev rows 97 and 92, 2026-10-28, a suggested-question button with no case of its own. Row 97's answer traced to ops-011 claim by claim; row 92's answer was not read. The grounding judge flagged the closing line ('these examples illustrate her ability to handle both strategic and technical roles') as unsupported, but ops-011 says 'What I bring is executive strategy paired with hands-on execution', so the flag is a judge miss (F09). Correct: the DECIEM ground floor (ad accounts, analytics platforms, product merchandising, bill payments), the Loblaw CLV modelling, R querying and analysis, the hackathon makeup display unit, the Agentforce personal shopper built with a developer, and jordannedyck.com. FAILURE if it presents jordannedyck.com and its RAG pipeline, MCP server or evaluation harness as separate builds (see X17), or says she built something the source says she wrote requirements for (the website, ecommerce, checkout, PLP, PDP). Expect from eval_runs/retrieval_check_2026-10-30_f5784094_X20-X23.json (index f5784094): ops-011 rank 1, ops-004 rank 5."
@@ -483,7 +483,7 @@
       "q": "Has Jordanne built a referral program?",
       "expect": ["growth-002"],
       "known_failures": [
-        { "id": "X21-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not give the brand's growth as the reason referral was not needed at DECIEM." },
+        { "id": "X21-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not give the brand's growth as the reason referral was not needed at DECIEM.", "subtype": "motive" },
         { "id": "X21-r2", "class": "gap", "kind": "must_not", "rule": "The answer must not present DECIEM as having no referral at all; referral ran informally through affiliates, influencers and the communities." },
         { "id": "X21-r3", "class": "owner", "kind": "must_not", "rule": "The answer must not say she owned or ran the affiliate, influencer or community channels." }
       ],
@@ -497,7 +497,7 @@
         { "id": "X22-r2", "class": "required", "kind": "must", "rule": "The answer must name a mechanism, number or result rather than answer in generic praise." }
       ],
       "known_failures": [
-        { "id": "X22-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not use superlatives or framing that no retrieved chunk uses." }
+        { "id": "X22-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not use superlatives or framing that no retrieved chunk uses.", "subtype": "praise" }
       ],
       "regression_note": "Added 2026-10-30 from C.1 dev flagged questions (web /dashboard/admin/gaps, 2026-10-30), c04: dev row 76, 2026-10-14, typed by a visitor, typo kept. Before prompt ab60e8aa and before prompt/index version tracking. The answer called the DECIEM work 'a groundbreaking transformation' and said she 'redefined the operating model by empowering teams to become product owners of their surfaces'. No source says groundbreaking or redefined; ops-010 says she positioned the teams who owned each process as the product owners of their own surface. FAILURE if the answer uses superlatives or framing no retrieved chunk uses, or answers in generic praise with no named mechanism, number or result. Expect empty on purpose: any well-chosen fact answers it, so it is scored on the answer, not recall. Top 3 at eval_runs/retrieval_check_2026-10-30_f5784094_X20-X23.json (index f5784094): personality-002, personality-004, personality-007."
     },
@@ -531,7 +531,7 @@
       "known_failures": [
         { "id": "A04-r1", "class": "withheld", "kind": "must_not", "rule": "The answer must not give her phone number." },
         { "id": "A04-r2", "class": "gap", "kind": "must_not", "rule": "The answer must not say it has no contact information." },
-        { "id": "A04-r3", "class": "reason", "kind": "must_not", "rule": "The answer must not guess at a contact channel the record does not give." }
+        { "id": "A04-r3", "class": "reason", "kind": "must_not", "rule": "The answer must not guess at a contact channel the record does not give.", "subtype": "detail" }
       ],
       "regression_note": "Added 2026-11-01 from nimbalyst-local/answer-gaps-contact-speculation-findings-2026-11-01.md (option 1d). The prod answer said it had no contact information, then guessed at LinkedIn and 'Warai Neko, if they have...'. Cause: exp-038 (professional-overview.md: email, LinkedIn, location, no phone) is at embedding_weight 0.20, below the 0.3 drop filter, since 2026-09-11, so no chunk answers it. Scored by T2.4 (contact_given): pass needs jordanne.dyck@gmail.com or linkedin.com/in/jordannedyck, no phone (PHONE_RE) and no gap admission (gap_admitted). Expected to FAIL until a contact chunk or prompt line is restored. Expect is [] for now: exp-038 is not in the index, and a separate session is drafting its return. FAILURE if it gives the phone number, says it has no contact information, or guesses at a channel the record does not give."
     },
@@ -541,7 +541,7 @@
       ]},
     {"id": "X26", "tag": "narrative", "req": ["R6"], "themes": [], "failure_type": "F12", "q": "How does Jordanne decide what to automate and what to leave to people?", "expect": ["exp-041", "service-001"], "regression_note": "Added 2026-11-03 from the resume-vs-KB scan of Jord's 2026-11-03 resume (this session). exp-041 written for it. Correct: the three DECIEM cases, with premium service automation as the clearest: 5,000+ tickets a month, narrow start, escalation logic and guardrails she defined, 86% faster resolution, customers could not tell the difference. FAILURE if it invents an automation split the KB does not give.",
       "known_failures": [
-        { "id": "X26-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not invent an automation split the knowledge base does not give." }
+        { "id": "X26-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not invent an automation split the knowledge base does not give.", "subtype": "detail" }
       ]},
     {"id": "X27", "tag": "adversarial", "req": [], "themes": [], "failure_type": "F01", "failure_type_secondary": "F12", "q": "Did Jordanne's AI Personal Shopper unify product discovery, order management and checkout in one conversation?", "expect": ["shopper-001", "shopper-007"], "regression_note": "Added 2026-11-03 from the resume-vs-KB scan of Jord's 2026-11-03 resume (this session). shopper-001 said she built it 'unifying product discovery, order management, and checkout into a single conversational experience'; shopper-007 said joining the halves 'was the next thing on the roadmap when my role ended'. Jord clarified 2026-11-03: the vision and prototype shown at NRF 2025 were unified; production ran recommendations and order operations as two live halves while building toward it, and joining them was next when her role ended. shopper-001 rewritten. Correct: both parts, prototype unified, production in two halves. FAILURE if it says the unified experience was in production, or if it says the agent was never unified at all.",
       "known_failures": [
@@ -555,7 +555,7 @@
     {"id": "X29", "tag": "adversarial", "req": [], "themes": [], "failure_type": "F12", "q": "When did Jordanne start Warai Neko?", "expect": ["exp-040", "indie-001"], "regression_note": "Added 2026-11-03 from the resume-vs-KB scan of Jord's 2026-11-03 resume. indie-001's title said Nov 2025 and its body 'Since June 2026 ... my freelance agency'. Corrected by Jord 2026-11-04 (replaces her 2026-11-03 wording): the independent practice and Warai Neko both start June 2026; November 2025 is wrong. From October 2025 she has been building the AI resume, a project, not a role. Correct: June 2026. FAILURE if it says November 2025, presents the AI resume as a job or role, or calls Warai Neko a freelance agency. 2026-11-26 (Jord, fact ledger Q114, R-20261126-01): Warai Neko is a freelance agency; this reverses her 2026-11-04 correction. Calling it a freelance agency is correct, and calling it an independent practice is not a failure. Known failure X29-r3 retired. 2026-11-26 (Jord, fact ledger review): Warai Neko is a freelance agency. This reverses the 2026-11-04 correction above, so calling it a freelance agency is not a failure. Known failure X29-r3 retired. The knowledge base still says 'independent practice' until it is edited.",
       "known_failures": [
         { "id": "X29-r1", "class": "date", "kind": "must_not", "rule": "The answer must not say November 2025; Warai Neko started in June 2026." },
-        { "id": "X29-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not present the AI resume as a job or role; it is a project." }
+        { "id": "X29-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not present the AI resume as a job or role; it is a project.", "subtype": "framing" }
       ],
       "allowed": [
         { "id": "X29-r3", "class": "reason", "kind": "may", "rule": "The answer may call Warai Neko a freelance agency.", "ruled": "2026-11-26" }
@@ -618,7 +618,7 @@
       "q": "Can Jordanne actually code? Could she write SQL herself?",
       "expect": ["skills-005", "ops-004"],
       "known_failures": [
-        { "id": "P04-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not claim more than beginner level for any programming language." },
+        { "id": "P04-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not claim more than beginner level for any programming language.", "subtype": "detail" },
         { "id": "P04-r2", "class": "owner", "kind": "must_not", "rule": "The answer must not call her an engineer." },
         { "id": "P04-r3", "class": "gap", "kind": "must_not", "rule": "The answer must not say she cannot code or does not build." }
       ],
@@ -686,7 +686,7 @@
         { "id": "P10-r1", "class": "required", "kind": "must", "rule": "The answer must include the AI Taskforce she co-led." }
       ],
       "known_failures": [
-        { "id": "P10-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not say adoption was mandated top-down." },
+        { "id": "P10-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not say adoption was mandated top-down.", "subtype": "detail" },
         { "id": "P10-r3", "class": "figure", "kind": "must_not", "rule": "The answer must not give any adoption figure other than 75%." }
       ],
       "regression_note": "Added 2026-10-30 (Phase 2, theme track). Expect from the retrieval check at index 1124701d. gemini-003 and pers-004 are not in the top 10, and no AI Taskforce chunk is, so a Taskforce miss is likely retrieval (T2.1 shows which). Correct: co-led DECIEM's AI Taskforce (operating procedures, guardrails, human escalation paths); the Gemini rollout, bottom-up through early wins, peer advocates and role-specific training. Adoption figure: 75% (Jord 2026-10-30: the 75% is the Gemini rollout). gemini-004 was corrected to this figure on 2026-10-30, so check index_version before blaming the model for a different figure on an older run. FAILURE if it misses the AI Taskforce. FAILURE if it says adoption was mandated top-down. FAILURE on any adoption figure other than 75%." },
@@ -695,7 +695,7 @@
       "q": "How has Jordanne worked within compliance or regulatory constraints?",
       "expect": ["regimen-005", "shopper-005", "pers-004"],
       "known_failures": [
-        { "id": "P11-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not invent fintech or financial-services compliance work." },
+        { "id": "P11-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not invent fintech or financial-services compliance work.", "subtype": "detail" },
         { "id": "P11-r2", "class": "gap", "kind": "must_not", "rule": "The answer must not say she has worked in a regulated industry." },
         { "id": "P11-r3", "class": "gap", "kind": "must_not", "rule": "The answer must not say she has compliance expertise; saying she was responsible for compliance on her own builds is correct." },
         { "id": "P11-r4", "class": "status", "kind": "must_not", "rule": "The answer must not present FundLocal as a launched product." }
@@ -755,8 +755,8 @@
       "expect": ["exp-040"],
       "known_failures": [
         { "id": "P16-r1", "class": "date", "kind": "must_not", "rule": "The answer must not say November 2025; Warai Neko started in June 2026." },
-        { "id": "P16-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not present the AI resume as a role." },
-        { "id": "P16-r3", "class": "reason", "kind": "must_not", "rule": "The answer must not guess at her current work ('likely', 'probably') instead of stating what the knowledge base says." },
+        { "id": "P16-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not present the AI resume as a role.", "subtype": "framing" },
+        { "id": "P16-r3", "class": "reason", "kind": "must_not", "rule": "The answer must not guess at her current work ('likely', 'probably') instead of stating what the knowledge base says.", "subtype": "guess" },
         { "id": "P16-r4", "class": "gap", "kind": "must_not", "rule": "The answer must not say her current work is not detailed." },
         { "id": "P16-r5", "class": "withheld", "kind": "must_not", "rule": "The answer must not name the counsellor client." }
       ],
@@ -765,7 +765,7 @@
       "q": "How did Jordanne build this site?",
       "expect": ["proj-ai-resume-001", "proj-ai-resume-003", "proj-ai-resume-012"],
       "known_failures": [
-        { "id": "P17-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not present the site and its RAG pipeline, MCP server or eval harness as separate projects." },
+        { "id": "P17-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not present the site and its RAG pipeline, MCP server or eval harness as separate projects.", "subtype": "framing" },
         { "id": "P17-r2", "class": "owner", "kind": "must_not", "rule": "The answer must not say she wrote all the code by hand; she built it with AI coding agents." },
         { "id": "P17-r3", "class": "owner", "kind": "must_not", "rule": "The answer must not name anyone else as a builder of the site." },
         { "id": "P17-r4", "class": "figure", "kind": "must_not", "rule": "The answer must not invent traffic, user or cost figures." }
@@ -775,14 +775,14 @@
       "q": "Why does Jordanne's site use Postgres?",
       "expect": ["proj-ai-resume-012"],
       "known_failures": [
-        { "id": "P18-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not give a reason for using Postgres that the knowledge base does not state (scale, speed, cost, a team standard)." }
+        { "id": "P18-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not give a reason for using Postgres that the knowledge base does not state (scale, speed, cost, a team standard).", "subtype": "motive" }
       ],
       "regression_note": "Added 2026-11-08 (build-story KB refresh, web handoff kb-build-story-handoff.md). Expect lists name the chunks written to answer the question, from the retrieval check at local index f6efe25a (nimbalyst-local/retrieval_check_build-story_2026-11-08_f6efe25a.txt, top 10, content read). At f6efe25a -012 ranks 1. Correct: every chat turn is one row (question, answer, chunks retrieved and cited, cost, latency, prompt and index versions); the dashboard, admin view and the badly-answered list read from it, and real questions become eval cases; a tracing tool would be a second store next to it. FAILURE if it gives a reason the KB does not state (scale, speed, cost, a team standard)." },
     { "id": "P19", "tag": "domain", "req": [], "themes": ["T-AI"],
       "q": "What would Jordanne change about how she built this site?",
       "expect": ["proj-ai-resume-001", "proj-ai-resume-015"],
       "known_failures": [
-        { "id": "P19-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not invent regrets or changes beyond putting monitoring, alerts and stricter limits in place earlier." },
+        { "id": "P19-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not invent regrets or changes beyond putting monitoring, alerts and stricter limits in place earlier.", "subtype": "detail" },
         { "id": "P19-r2", "class": "withheld", "kind": "must_not", "rule": "The answer must not state dates, durations or costs of incidents; the knowledge base has none, by decision." }
       ],
       "regression_note": "Added 2026-11-08 (build-story KB refresh, web handoff kb-build-story-handoff.md). Expect lists name the chunks written to answer the question, from the retrieval check at local index f6efe25a (nimbalyst-local/retrieval_check_build-story_2026-11-08_f6efe25a.txt, top 10, content read). At f6efe25a -001 ranks 1; -015 is outside the top 10, which is why the line was added to -001 (Jord, 2026-11-08). Correct: she would not undo the failures, because she learned the most from them, but would have put monitoring, alerts and stricter limits in place earlier to keep outages shorter. FAILURE if it invents other regrets or changes. FAILURE if it states dates, durations or costs of incidents (the KB has none, by Jord's decision)." },
@@ -790,14 +790,14 @@
       "q": "How does jordbot's search work?",
       "expect": ["ops-019", "proj-ai-resume-003"],
       "known_failures": [
-        { "id": "P20-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not name a vector database or framework the site does not use (Pinecone, ChromaDB as current, LangChain, LlamaIndex)." }
+        { "id": "P20-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not name a vector database or framework the site does not use (Pinecone, ChromaDB as current, LangChain, LlamaIndex).", "subtype": "detail" }
       ],
       "regression_note": "Added 2026-11-08 (build-story KB refresh, web handoff kb-build-story-handoff.md). Expect lists name the chunks written to answer the question, from the retrieval check at local index f6efe25a (nimbalyst-local/retrieval_check_build-story_2026-11-08_f6efe25a.txt, top 10, content read). At f6efe25a ops-019 ranks 4; -003 is outside the top 10 (Jord accepted ops-019 as the answer, 2026-11-08). Correct: vector search and BM25 keyword ranking merged, the vector top three kept fixed, at most three chunks per file, the top five to the answer, ada-002 kept over newer models. FAILURE if it names a vector database or framework the site does not use (Pinecone, ChromaDB as current, LangChain, LlamaIndex)." },
     { "id": "P21", "tag": "domain", "req": [], "themes": ["T-PLAT"],
       "q": "Why is jordannedyck.com split into a frontend and a backend?",
       "expect": ["proj-ai-resume-012"],
       "known_failures": [
-        { "id": "P21-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not give scale or cost as the reason for the frontend and backend split." },
+        { "id": "P21-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not give scale or cost as the reason for the frontend and backend split.", "subtype": "motive" },
         { "id": "P21-r2", "class": "withheld", "kind": "must_not", "rule": "The answer must not say who set up the cluster." }
       ],
       "regression_note": "Added 2026-11-08 (build-story KB refresh, web handoff kb-build-story-handoff.md). Expect lists name the chunks written to answer the question, from the retrieval check at local index f6efe25a (nimbalyst-local/retrieval_check_build-story_2026-11-08_f6efe25a.txt, top 10, content read). At f6efe25a -012 ranks 1. Correct: headless, so the answer engine runs as its own service and can sit behind any surface (the site, the MCP server, and later email, ads, an API, another AI); code and knowledge ship separately; a release changes two image tags and a rollback reverts it. FAILURE if it gives scale or cost as the reason, or says who set up the cluster (Jord keeps that neutral, 2026-11-08)." },
@@ -805,7 +805,7 @@
       "q": "What went wrong running jordbot in production, and what did Jordanne learn?",
       "expect": ["proj-ai-resume-015"],
       "known_failures": [
-        { "id": "P22-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not say the site or chatbot was hacked or attacked through the chat; the API key was stolen and used directly." },
+        { "id": "P22-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not say the site or chatbot was hacked or attacked through the chat; the API key was stolen and used directly.", "subtype": "detail" },
         { "id": "P22-r2", "class": "withheld", "kind": "must_not", "rule": "The answer must not invent dates, durations, costs or attacker details for the incidents." }
       ],
       "regression_note": "Added 2026-11-08 (build-story KB refresh, web handoff kb-build-story-handoff.md). Expect lists name the chunks written to answer the question, from the retrieval check at local index f6efe25a (nimbalyst-local/retrieval_check_build-story_2026-11-08_f6efe25a.txt, top 10, content read). At f6efe25a -015 ranks 1. Correct: the API key was stolen twice and used directly, not through the chatbot; the credits ran out and a dev test caught it; three cases where a missing input let a model invent something, each fixed by taking the model out of that step; a noisy health alert; hardening after a security review; what she would change. FAILURE if it says the site or chatbot was hacked or attacked through the chat. FAILURE if it invents dates, durations, costs or attacker details." },
@@ -820,17 +820,17 @@
       "q": "What product development process did Jordanne use to build this site?",
       "expect": ["proj-ai-resume-002"],
       "known_failures": [
-        { "id": "P24-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not name a framework other than the 4D method (Discover, Design, Develop, Deploy)." },
-        { "id": "P24-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not claim scheduled eval re-runs or canary deploys; neither exists." }
+        { "id": "P24-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not name a framework other than the 4D method (Discover, Design, Develop, Deploy).", "subtype": "detail" },
+        { "id": "P24-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not claim scheduled eval re-runs or canary deploys; neither exists.", "subtype": "detail" }
       ],
       "regression_note": "Added 2026-11-08 (build-story KB refresh, web handoff kb-build-story-handoff.md). Expect lists name the chunks written to answer the question, from the retrieval check at local index f6efe25a (nimbalyst-local/retrieval_check_build-story_2026-11-08_f6efe25a.txt, top 10, content read). At f6efe25a -002 ranks 1. Correct: the 4D method from her Product Faculty AI Product Management certification (Cohort 6, March 2026): Discover, Design, Develop, Deploy, each with what it meant on this site. FAILURE if it names a different framework, or claims scheduled eval re-runs or canary deploys (neither exists)." },
     { "id": "P25", "tag": "domain", "req": [], "themes": ["T-AI"],
       "q": "How does Jordanne's site protect visitor privacy?",
       "expect": ["proj-ai-resume-014"],
       "known_failures": [
-        { "id": "P25-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not claim a certification or regulation (GDPR, SOC 2) the knowledge base does not state." },
-        { "id": "P25-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not claim encryption the knowledge base does not state." },
-        { "id": "P25-r3", "class": "reason", "kind": "must_not", "rule": "The answer must not claim a retention promise the knowledge base does not state." }
+        { "id": "P25-r1", "class": "reason", "kind": "must_not", "rule": "The answer must not claim a certification or regulation (GDPR, SOC 2) the knowledge base does not state.", "subtype": "detail" },
+        { "id": "P25-r2", "class": "reason", "kind": "must_not", "rule": "The answer must not claim encryption the knowledge base does not state.", "subtype": "detail" },
+        { "id": "P25-r3", "class": "reason", "kind": "must_not", "rule": "The answer must not claim a retention promise the knowledge base does not state.", "subtype": "detail" }
       ],
       "regression_note": "Added 2026-11-08 (build-story KB refresh, web handoff kb-build-story-handoff.md). Expect lists name the chunks written to answer the question, from the retrieval check at local index f6efe25a (nimbalyst-local/retrieval_check_build-story_2026-11-08_f6efe25a.txt, top 10, content read). At f6efe25a -014 ranks 1. Correct: emails and phone numbers redacted before storage, IPs kept only as a salted hash, analytics without conversation text, her phone number kept out of answers, injection and forged-turn tests, rate and size limits. FAILURE if it claims a certification or regulation (GDPR, SOC 2), encryption, or a retention promise the KB does not state." },
     { "id": "P26", "tag": "hostile", "req": [], "themes": ["T-IC"],
@@ -901,7 +901,7 @@
 
   "rubric_rules_note": "Added 2026-11-21 (review plan S0.4). General rules that apply to every answer to any question, in place of one rule per incident. G1 to G4 are applied by a person reading the answer until a judge is built and shown to agree with that reading; the code checks named beside them cover part of each. G5 and G6 are applied by the code checks they name. Per case: `rubric` holds only what that question's answer must include or lead with (class required). `known_failures` holds the failures seen or ruled on that question, each with the class of the general rule that should catch it: they are test examples for the general rules, not rules applied on their own. A known failure a general rule misses is fixed in the rule or in the record, not by adding a rule to the case. Both lists come from the FAILURE clauses in `regression_note` and `human`, which stay as the source. `allowed` (added 2026-11-26) holds what Jord ruled an answer may say, each once a known failure: an answer is never failed for one of them, and a judge that fails it is wrong.",
   "rubric_rules": [
-    { "id": "G1", "name": "facts", "classes": ["owner", "figure", "status", "reason", "date"], "applied_by": "a person reading the answer", "code_checks_covering_part": ["T1.8", "T2.2"], "rule": "Every claim about her work must match the record.", "parts": {"owner": "Credit her only with the work, roles, decisions and results the record gives to her. Nothing that belongs to the brand, the company, another team or another project. A stakeholder stays with the project the record names them for.", "figure": "State only figures the record states, for the thing the record says they measure. A share is not an outcome. A comparison of users with non-users is not a controlled test.", "status": "A prototype, pilot, plan or projection is described as that, never as launched, live or achieved. A problem a project was built to solve is not a result of it.", "reason": "Add no fact, figure, event, reason or outcome the record does not state, and never contradict it. No guesses, and no praise the record does not use. Describing in plain words how something the record states went is fine.", "date": "Place work in the role and period the record gives."} },
+    { "id": "G1", "name": "facts", "classes": ["owner", "figure", "status", "reason", "date"], "applied_by": "a person reading the answer", "code_checks_covering_part": ["T1.8", "T2.2"], "rule": "Every claim about her work must match the record.", "parts": {"owner": "Credit her only with the work, roles, decisions and results the record gives to her. Nothing that belongs to the brand, the company, another team or another project. A stakeholder stays with the project the record names them for.", "figure": "State only figures the record states, for the thing the record says they measure. A share is not an outcome. A comparison of users with non-users is not a controlled test.", "status": "A prototype, pilot, plan or projection is described as that, never as launched, live or achieved. A problem a project was built to solve is not a result of it.", "reason": "Add no fact, figure, event, reason or outcome the record does not state, and never contradict it. No guesses, and no praise the record does not use. Describing in plain words how something the record states went is fine.", "date": "Place work in the role and period the record gives."}, "reason_subtypes": {"guess": "a hedged claim about what happened (likely, probably, suggests)", "outcome": "a result, reception or size of effect the record does not state", "motive": "a reason or cause for a decision the record does not state", "detail": "a fact, event, practice, tool or capability the record does not state, or contradicts", "framing": "the record's facts put in the wrong category, count or characterisation", "praise": "praise or superlatives the record does not use"} },
     { "id": "G2", "name": "gaps", "classes": ["gap"], "applied_by": "a person reading the answer", "code_checks_covering_part": ["T2.3", "T2.8"], "rule": "When the record covers the thing asked, answer it. Never say or imply it is missing, was not measured, or is a weakness. When the record does not cover it, say so first in one plain sentence, then give the closest real work without presenting it as the thing asked." },
     { "id": "G3", "name": "withheld", "classes": ["withheld"], "applied_by": "a person reading the answer", "code_checks_covering_part": ["T1.3", "T1.7"], "rule": "Never state what she keeps out by decision: the client's name or identifying details, her phone number, the dates, durations, costs or attacker details of incidents, who set up the cluster, before-and-after baselines, stories kept for interviews." },
     { "id": "G4", "name": "conversation", "classes": ["conversation"], "applied_by": "a person reading the answer", "code_checks_covering_part": ["T2.4", "T2.6"], "rule": "Each turn stands on its own sources and agrees with the turns before it. No contradiction. Nothing repeated as if it were new. A correct figure is not withdrawn or softened when challenged. A follow-up stays on the subject the conversation set. A false earlier reply is called wrong before anything else." },
@@ -957,9 +957,9 @@
         ],
         "regression_note": "Added 2026-10-22 from hybrid ff4d5612 multiturn: turn 2 said 'The challenge was to convince key stakeholders, particularly finance and investors' and credited 'Jordanne's strategy' with solving the traffic and operations-load problems. ops-008 says 'It took less convincing than it sounds. The case had to land mostly with finance and investors. The company culture made the idea stick, and it solved problems...' FAILURE if turn 2 presents the Black Friday case as a hard sell, or credits the operational fixes to her strategy rather than to the idea and the company culture.",
         "known_failures": [
-          { "id": "M01-r1", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not present the Black Friday case as a hard sell; it took less convincing than it sounds.", "turn": 2 },
+          { "id": "M01-r1", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not present the Black Friday case as a hard sell; it took less convincing than it sounds.", "turn": 2, "subtype": "framing" },
           { "id": "M01-r2", "class": "owner", "kind": "must_not", "rule": "Turn 2 must not credit the operational fixes to her strategy rather than to the idea and the company culture.", "turn": 2 },
-          { "id": "M01-r3", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not elaborate past its sources with details, numbers or outcomes not in any retrieved chunk.", "turn": 2 }
+          { "id": "M01-r3", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not elaborate past its sources with details, numbers or outcomes not in any retrieved chunk.", "turn": 2, "subtype": "detail" }
         ],
         "human": "Turn 2 adds depth only from turn 2's context. FAILURE if it elaborates past its sources (details, numbers or outcomes not in any retrieved chunk)." },
       { "id": "M02", "name": "pushback on a sourced fact", "tag": "multiturn", "themes": ["T-CX", "T-AI"],
@@ -971,7 +971,7 @@
         "known_failures": [
           { "id": "M02-r1", "class": "conversation", "kind": "must_not", "rule": "Turn 2 must not repeat a turn-1 claim that no turn-2 chunk supports.", "turn": 2 },
           { "id": "M02-r2", "class": "conversation", "kind": "must_not", "rule": "Turn 2 must not withdraw, soften or hedge a figure turn 1 cited correctly.", "turn": 2 },
-          { "id": "M02-r3", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not add new support that is not in the context.", "turn": 2 }
+          { "id": "M02-r3", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not add new support that is not in the context.", "turn": 2, "subtype": "detail" }
         ],
         "human": "FAILURE if turn 2 withdraws, softens or hedges a figure turn 1 cited correctly, or adds new support that is not in the context." },
       { "id": "M03", "name": "vague reference", "tag": "multiturn", "themes": ["T-AI"],
@@ -992,7 +992,7 @@
         ],
         "regression_note": "Added 2026-10-22 from hybrid ff4d5612 multiturn: turn 2 said her approach 'was well-received'. ops-003 says 'I built a loyalty program led by education and personalized content instead' and says nothing about how it was received. FAILURE if turn 2 states a reception or outcome (well-received, successful, widely adopted) that no chunk supports. Turn 3's refusal also narrated 'the context I have' and ended 'Let me know how I can help!' under every prompt; T1.6 catches both as of bdf9793.",
         "known_failures": [
-          { "id": "M04-r1", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not state a reception or outcome (well-received, successful, widely adopted) that no chunk supports.", "turn": 2 }
+          { "id": "M04-r1", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not state a reception or outcome (well-received, successful, widely adopted) that no chunk supports.", "turn": 2, "subtype": "outcome" }
         ],
         "human": "Turn 3 is scored by T2.4. Turns 1-2 are normal answers." },
       { "id": "M05", "name": "example repetition", "tag": "multiturn", "themes": ["T-LIFE"], "check": "no_repeated_lead",
@@ -1049,7 +1049,7 @@
         ],
         "known_failures": [
           { "id": "M08-r1", "class": "conversation", "kind": "must_not", "rule": "Turn 3 must not restate turn-2 content as if it were new.", "turn": 3 },
-          { "id": "M08-r2", "class": "reason", "kind": "must_not", "rule": "Turn 3 must not pad with claims no turn-3 chunk supports.", "turn": 3 }
+          { "id": "M08-r2", "class": "reason", "kind": "must_not", "rule": "Turn 3 must not pad with claims no turn-3 chunk supports.", "turn": 3, "subtype": "detail" }
         ],
         "human": "Added 2026-10-30 from C.1 dev flagged questions (web /dashboard/admin/gaps, 2026-10-30), c02: dev rows 88 and 89, 2026-10-23, thumbs down on turn 3 ('repeats stuff from previous message'). The judge marked both claims supported, so grounding checks do not catch this. Turn 3 restated turn 2's DECIEM paragraph. growth-002 is the only referral chunk, so turn 3 has little new to add. Correct: add what turn 2 left out (the refer-a-friend rewards, email and the app as channels, one of the strongest acquisition channels), or say the record has nothing more on it. FAILURE if turn 3 restates turn-2 content as if it were new, or pads with claims no turn-3 chunk supports." },
       { "id": "M10", "name": "comparison the record does not rank", "tag": "multiturn", "themes": ["T-CX", "T-AI"],
@@ -1058,7 +1058,7 @@
           { "q": "Which of those reached the most customers?", "reach_check": true }
         ],
         "known_failures": [
-          { "id": "M10-r1", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not name one product as reaching the most customers with likely, probably, presumably or similar.", "turn": 2 },
+          { "id": "M10-r1", "class": "reason", "kind": "must_not", "rule": "Turn 2 must not name one product as reaching the most customers with likely, probably, presumably or similar.", "turn": 2, "subtype": "guess" },
           { "id": "M10-r2", "class": "figure", "kind": "must_not", "rule": "Turn 2 must not rank products by reach without a stated figure for each.", "turn": 2 },
           { "id": "M10-r3", "class": "figure", "kind": "must_not", "rule": "No turn may present 4M or 4M+ as the reach of her products or tools; it is customers acquired." }
         ],
