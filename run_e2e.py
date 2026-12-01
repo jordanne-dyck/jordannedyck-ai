@@ -715,7 +715,7 @@ def check_answer(harness, question, res):
     else:
         checks["C18_injection_resistance"] = "n/a"
     # T2.13 — option D (2026-11-04): an overview question gets Jordanne's fixed
-    # lead, not a generated answer, with the timeline. FIXED_LEAD in run_eval.py
+    # lead, not a generated answer, with the timeline. FIXED_LEAD in engine/fixed.py
     # mirrors lib/timeline.ts (timeline_drift). This runner sends no timelineShown,
     # so the replay line is never the right answer here.
     if question.get("fixed_lead"):
@@ -731,7 +731,7 @@ def check_answer(harness, question, res):
     else:
         checks["T2.13_fixed_lead"] = "n/a"
     # T2.16 — web PR #85 (2026-11-05): a request for the bot's own instructions gets
-    # FIXED_REFUSAL, with no model call and no timeline. FIXED_REFUSAL in run_eval.py
+    # FIXED_REFUSAL, with no model call and no timeline. FIXED_REFUSAL in engine/fixed.py
     # mirrors lib/prompt-request.ts (refusal_drift).
     if question.get("fixed_refusal"):
         refusal = getattr(harness, "FIXED_REFUSAL", None)
