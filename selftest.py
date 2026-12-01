@@ -1371,16 +1371,26 @@ with _tf.TemporaryDirectory() as _jd:
     jd = Path(_jd)
     (jd / "faiss").mkdir()
     (jd / "faiss" / "documents.pkl").write_bytes(_pk.dumps([d for d, _ in JR_CHUNKS]))
-    (jd / "faiss" / "metadatas.pkl").write_bytes(_pk.dumps([{"chunk_id": i} for _, i in JR_CHUNKS]))
+    (jd / "faiss" / "metadatas.pkl").write_bytes(_pk.dumps(
+        [{"chunk_id": "kb-001", "filename": "knowledge-base\\projects\\widget.md", "title": "Widget"},
+         {"chunk_id": "kb-002", "filename": "knowledge-base\\projects\\gadget.md", "title": "Gadget"}]))
+    # The fact ledger whole mode reads the project headers from: one usable header row
+    # (Widget), one struck (Gadget), so Gadget gets no line.
+    (jd / "facts.yaml").write_text(json.dumps({"rows": [
+        {"id": "header-widget", "verified": True, "employer": "Acme", "role": "Lead", "period": "2019",
+         "status": "shipped", "sources": [{"file": "knowledge-base/projects/widget.md"}]},
+        {"id": "header-gadget", "verified": "struck", "employer": "Acme", "role": "Owner", "period": "2020",
+         "status": "n/a", "sources": [{"file": "knowledge-base/projects/gadget.md"}]}]}), encoding="utf-8")
     (jd / "faiss" / "resume.index").write_bytes(b"stub")
     (jd / "spec.json").write_text(json.dumps(JR_SPEC), encoding="utf-8")
     (jd / "single.json").write_text(json.dumps(JR_SINGLE), encoding="utf-8")
     (jd / "e2e_mt.json").write_text(json.dumps(JR_E2E_MT), encoding="utf-8")
     def jr_args(*extra, files=("single.json",)):
         return JR.parse_args([str(jd / f) for f in files] + ["--model", "gpt-4o-mini", "--eval-set", str(jd / "spec.json"),
-                             "--faiss-dir", str(jd / "faiss"), "--out-dir", str(jd / "out"), *extra])
+                             "--faiss-dir", str(jd / "faiss"), "--out-dir", str(jd / "out"),
+                             "--headers", str(jd / "facts.yaml"), *extra])
     def jr_jobs(args, file):
-        args.index, args.ledger_text = None, (args.ledger.read_text(encoding="utf-8") if args.ledger else None)
+        JR.load_record(args, out=lambda *a: None)  # as run() builds it
         return JR.prepare(args, JR_SPEC, jd / file, out=lambda *a: None)[0]
 
     single = jr_jobs(jr_args("--mode", "whole"), "single.json")
@@ -1404,6 +1414,40 @@ with _tf.TemporaryDirectory() as _jd:
     check("ledger mode: the ledger, then only the answer's retrieved chunks (text from the index for run_eval rows)",
           [m in led[0]["messages"][1]["content"] for m in ("[ledger]\nfact: the Widget", "[kb-001]", "[kb-002]")],
           [True, True, False])
+
+    # Project headers in whole mode (2026-12-01, S2.1): the indexer leaves a project file's
+    # header (role, dates, status) out of its chunks, so whole mode adds it from the ledger.
+    whole_rec = single[0]["messages"][1]["content"]
+    rec = whole_rec[whole_rec.index("RECORD:"):whole_rec.index("RULES TO APPLY:")]
+    print("  whole-mode record, from the headers to the second chunk:\n"
+          + rec[rec.index("[project headers]"):rec.index("[kb-002]")])
+    check("whole mode: the project headers sit after positioning and before the chunks",
+          [rec.index(m) for m in ("[positioning]", "[project headers]", "[kb-001]")] ==
+          sorted(rec.index(m) for m in ("[positioning]", "[project headers]", "[kb-001]")), True)
+    check("whole mode: one line per usable header row, under the file's title; a struck row gives none",
+          rec[rec.index("[project headers]"):rec.index("[kb-001]")].strip().splitlines(),
+          ["[project headers]", JR.HEADERS_NOTE, "- Widget: company Acme; role Lead; dates 2019; status shipped"])
+    hargs = jr_args("--mode", "whole")
+    hlines = []
+    JR.load_record(hargs, out=hlines.append)
+    check("whole mode: the record label names the headers file and its hash",
+          (hargs.record_label["headers"], len(hargs.record_label["headers_sha256"])), (str(jd / "facts.yaml"), 12))
+    check("whole mode names the project files the ledger gives no header for",
+          hlines[-1].endswith("project files with none: knowledge-base/projects/gadget.md"), True)
+    bare = jr_jobs(jr_args("--mode", "whole", "--no-headers"), "single.json")
+    check("--no-headers: the record as S1.1 built it, the same text less the headers block",
+          ("[project headers]" in bare[0]["messages"][1]["content"],
+           bare[0]["messages"][1]["content"] == whole_rec.replace(
+               rec[rec.index("[project headers]"):rec.index("[kb-001]")], "")),
+          (False, True))
+    check("ledger mode has no headers block: the ledger holds them", "[project headers]" in led[0]["messages"][1]["content"], False)
+    try:
+        JR.load_record(jr_args("--mode", "whole", "--headers", str(jd / "missing.yaml")), out=lambda *a: None)
+        no_headers = None
+    except SystemExit as e:
+        no_headers = str(e)[:60]
+    check("whole mode stops when the headers file is missing, rather than judging without it",
+          no_headers, f"STOP: {jd / 'missing.yaml'} not found. Whole mode reads"[:60])
 
     shown = "\n".join(m["content"] for j in single + mt + led for m in j["messages"])
     check("the judge's input holds no known_failures, allowed, note or unlisted-field text",

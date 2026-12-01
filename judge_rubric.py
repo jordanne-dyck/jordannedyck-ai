@@ -11,7 +11,12 @@ sent, in --estimate too, for known-failure and allowed text and for the FAILURE
 clauses of every case note. A run where any input holds one is refused whole.
 
 Record modes:
-  whole   every chunk in faiss_db/documents.pkl, plus CORE POSITIONING.
+  whole   every chunk in faiss_db/documents.pkl, plus CORE POSITIONING, plus each project
+          file's header (company, role, dates, status) from the fact ledger's header rows,
+          --headers (default knowledge-base/facts.yaml). Added 2026-12-01 (S2.1): the
+          indexer leaves the header out of the chunk text (the role is in the file's own
+          chunks for 1 of 12 projects, the dates for 1 of 12), so without it a true role
+          or date an answer states could be failed. --no-headers is the S1.1 record.
   ledger  the --ledger file as text, then the answer's own retrieved chunks, plus
           CORE POSITIONING. --ledger has no default: the ledger's home is not decided.
           run_e2e.py files keep each chunk's text; run_eval.py and run_models.py files
@@ -89,7 +94,7 @@ JUDGE_SYSTEM = (
     "The [positioning] block is part of the record: the site states it on her behalf.\n\n"
 )
 RECORD_NOTE = {
-    "whole": "The RECORD holds every passage of her knowledge base.",
+    "whole": "The RECORD holds every passage of her knowledge base, and each project file's header.",
     "ledger": "The RECORD holds a fact ledger, then the passages retrieved for this answer.",
 }
 
@@ -176,11 +181,33 @@ def earlier_turns(case, answered, turn):
     return out
 
 
-def record_text(mode, chunks, ledger_text=None):
-    """The RECORD block. whole: every chunk. ledger: the ledger, then the retrieved chunks."""
+HEADERS_NOTE = "Each project file's header, as verified in the fact ledger."
+
+
+def headers_text(ledger_path, titles):
+    """(text, sha256[:12], project files without a line) for whole mode's [project headers]
+    block: one line per project file the ledger has a usable header row for, under the
+    file's title from the index. The same lines arm G puts on its chunks (arms.scope_lines).
+    `titles` is {file key: title}, file keys as arms._key spells them."""
+    import yaml
+
+    import arms
+    raw = Path(ledger_path).read_bytes()
+    scopes = arms.scope_lines(yaml.safe_load(raw.decode("utf-8"))["rows"])
+    lines = [f"- {titles.get(k) or k}: {line.removeprefix('**Scope**: ')}"
+             for k, (line, _) in sorted(scopes.items(), key=lambda kv: titles.get(kv[0]) or kv[0])]
+    projects = {k for k in titles if "/projects/" in k}
+    return HEADERS_NOTE + "\n" + "\n".join(lines), hashlib.sha256(raw).hexdigest()[:12], sorted(projects - set(scopes))
+
+
+def record_text(mode, chunks, ledger_text=None, headers=None):
+    """The RECORD block. whole: the project headers (unless --no-headers), then every chunk.
+    ledger: the ledger, then the retrieved chunks."""
     parts = [f"[positioning]\n{_positioning()}"]
     if mode == "ledger":
         parts.append(f"[ledger]\n{ledger_text}")
+    elif headers:
+        parts.append(f"[project headers]\n{headers}")
     parts += [f"[{c['chunk_id']}]\n{c['content']}" for c in chunks]
     return "\n\n".join(parts)
 
@@ -392,7 +419,8 @@ def load_index(folder):
         version = retrieval.index_fingerprint(folder)
     except OSError:
         version = "no-fingerprint"
-    return [{"chunk_id": m.get("chunk_id"), "content": d} for d, m in zip(docs, metas)], version
+    return [{"chunk_id": m.get("chunk_id"), "content": d, "filename": m.get("filename"), "title": m.get("title")}
+            for d, m in zip(docs, metas)], version
 
 
 # ── cost ──────────────────────────────────────────────────────────────────────
@@ -467,8 +495,9 @@ def prepare(args, spec, file, out=print):
                 by_id = index_of(args, out)["by_id"]
                 missing |= {i for i in j["chunk_ids"] if i not in by_id}
                 chunks = [{"chunk_id": i, "content": by_id[i]} for i in j["chunk_ids"] if i in by_id]
-        j["messages"], j["ids"], j["code_ids"] = build_input(spec, cases.get(j["id"]), j,
-                                                             record_text(args.mode, chunks, args.ledger_text))
+        j["messages"], j["ids"], j["code_ids"] = build_input(
+            spec, cases.get(j["id"]), j,
+            record_text(args.mode, chunks, args.ledger_text, getattr(args, "headers_text", None)))
         j["has_case"] = j["id"] in cases
         j["input_sha256"] = hashlib.sha256(json.dumps([args.model, j["messages"]]).encode("utf-8")).hexdigest()
     return jobs, skipped, missing
@@ -525,20 +554,42 @@ def report(path, done, out=print):
             f"n/a {c.get('does_not_apply', 0):>4}  invalid {c.get('invalid', 0):>4}")
 
 
-def run(args, env=os.environ, make_client=openai_client, out=print):
-    """Plans every file, prints the estimate, and judges unless --estimate. Returns the plan totals."""
-    spec = json.loads(Path(args.eval_set).read_text(encoding="utf-8"))
-    price = price_of(args.model, args.price)
-    leaks = leak_texts(spec)
-    args.index, args.ledger_text = None, None
+def load_record(args, out=print):
+    """Reads what the record is built from and sets args.record_label, which goes on every
+    verdict. Whole mode reads the project headers unless --no-headers; a missing ledger
+    stops the run rather than judging without them."""
+    args.index, args.ledger_text, args.headers_text = None, None, None
     if args.mode == "ledger":
         raw = Path(args.ledger).read_bytes()
         args.ledger_text = raw.decode("utf-8")
         args.record_label = {"mode": "ledger", "ledger": str(args.ledger),
                              "ledger_sha256": hashlib.sha256(raw).hexdigest()[:12]}
         out(f"ledger {args.ledger}: {len(args.ledger_text):,} characters, sha256 {args.record_label['ledger_sha256']}")
-    else:
-        args.record_label = {"mode": "whole", "index_version": index_of(args, out)["version"]}
+        return
+    idx = index_of(args, out)
+    args.record_label = {"mode": "whole", "index_version": idx["version"]}
+    if args.no_headers:
+        args.record_label["headers"] = "none"
+        out("project headers: none (--no-headers)")
+        return
+    if not Path(args.headers).exists():
+        raise SystemExit(f"STOP: {args.headers} not found. Whole mode reads the project headers from the "
+                         f"fact ledger: pass --headers <facts.yaml>, or --no-headers for the S1.1 record.")
+    titles = {}
+    for c in idx["chunks"]:
+        titles.setdefault(str(c.get("filename") or "").replace("\\", "/").lower(), c.get("title"))
+    args.headers_text, sha, without = headers_text(args.headers, titles)
+    args.record_label.update({"headers": str(args.headers), "headers_sha256": sha})
+    out(f"project headers: {len(args.headers_text.splitlines()) - 1} files from {args.headers} (sha256 {sha}); "
+        f"project files with none: {', '.join(without) or 'none'}")
+
+
+def run(args, env=os.environ, make_client=openai_client, out=print):
+    """Plans every file, prints the estimate, and judges unless --estimate. Returns the plan totals."""
+    spec = json.loads(Path(args.eval_set).read_text(encoding="utf-8"))
+    price = price_of(args.model, args.price)
+    leaks = leak_texts(spec)
+    load_record(args, out)
 
     plan, leaked, totals = [], {}, {"calls": 0, "tokens_in": 0.0, "tokens_out": 0, "usd": 0.0, "answers": 0}
     for f in args.files:
@@ -632,6 +683,10 @@ def parse_args(argv=None):
     ap.add_argument("--fresh", action="store_true", help="ignore and replace the saved results")
     ap.add_argument("--eval-set", type=Path, default=HERE / "eval_set.json")
     ap.add_argument("--faiss-dir", type=Path, default=MAIN / "faiss_db")
+    ap.add_argument("--headers", type=Path, default=MAIN / "knowledge-base" / "facts.yaml",
+                    help="whole mode: the fact ledger whose header rows give each project file's header")
+    ap.add_argument("--no-headers", action="store_true",
+                    help="whole mode without the project headers: the record as S1.1 built it")
     ap.add_argument("--out-dir", type=Path, default=MAIN / "eval_runs" / "judge-rubric")
     args = ap.parse_args(argv)
     if args.mode == "ledger" and not args.ledger:
