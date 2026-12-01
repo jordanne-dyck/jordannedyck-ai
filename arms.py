@@ -133,7 +133,7 @@ def add_scope(context, results, scopes):
             continue
         cid = r["metadata"].get("chunk_id")
         head = re.compile(rf"(\*\*Id\*\*: {re.escape(str(cid))}\n\*\*Title\*\*: [^\n]*\n)")
-        context, n = head.subn(lambda m: m.group(1) + hit[0] + "\n", context, count=1)
+        context, n = head.subn(lambda m, line=hit[0]: m.group(1) + line + "\n", context, count=1)
         if n != 1:
             raise ValueError(f"no labelled header for {cid} in the context")
         scoped[cid] = hit[1]
