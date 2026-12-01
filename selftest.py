@@ -2101,9 +2101,28 @@ check("rubric: item ids are unique across the three lists",
 check("rubric: an item id is its case id, -r and a number",
       [it.get("id") for c in rb_cases for it in rb_all(c)
        if not re.fullmatch(re.escape(c["id"]) + r"-r\d+", str(it.get("id")))], [])
-check("rubric: an item has id, class, kind and a one-line rule, and nothing else but turn",
-      [it.get("id") for it in rb_items if not {"id", "class", "kind", "rule"} <= set(it) <= {"id", "class", "kind", "rule", "turn"}
+check("rubric: an item has id, class, kind and a one-line rule, and nothing else but turn and a reason subtype",
+      [it.get("id") for it in rb_items if not {"id", "class", "kind", "rule"} <= set(it) <= {"id", "class", "kind", "rule", "turn", "subtype"}
        or not str(it["rule"]).strip() or "\n" in str(it["rule"])], [])
+# JOA.97 (option C, Jord 2026-11-26; R-20261127-01): every reason known failure names
+# its kind of mistake, so S1.3 can report the judge per sub-type and G1's reason part is
+# split only where catch rates differ. The six are defined on G1. Moved here from the
+# provisional table in nimbalyst-local/scripts/build_judge_labels.py (S1.2).
+g1_rule = next(g for g in SPEC["rubric_rules"] if g["id"] == "G1")
+rs_defs = g1_rule.get("reason_subtypes") or {}
+check("reason subtypes: the six, defined on G1", list(rs_defs),
+      ["guess", "outcome", "motive", "detail", "framing", "praise"])
+check("reason subtypes: each definition is one line",
+      [k for k, v in rs_defs.items() if not str(v).strip() or "\n" in str(v)], [])
+check("reason subtypes: every reason known failure has one of the six",
+      [it["id"] for c in rb_cases for it in c.get("known_failures") or []
+       if it["class"] == "reason" and it.get("subtype") not in rs_defs], [])
+check("reason subtypes: only on reason known failures (not rubric, not allowed, not another class)",
+      [it["id"] for c in rb_cases for lst in ("rubric", "known_failures", "allowed") for it in c.get(lst) or []
+       if "subtype" in it and not (lst == "known_failures" and it["class"] == "reason")], [])
+check("reason subtypes: the judge is never shown them (not a shown field; not in its rules)",
+      ("reason_subtypes" in JR.SHOWN_RULE_FIELDS, "subtype" in JR.SHOWN_RUBRIC_FIELDS,
+       "reason_subtypes" in json.dumps(JR.general_rules(SPEC))), (False, False, False))
 rb_turns = {c["id"]: len(c["turns"]) for c in SPEC["multiturn"]["cases"]}
 check("rubric: turn only on a conversation, and one of its turns",
       [it["id"] for c in rb_cases for it in rb_all(c) if "turn" in it
