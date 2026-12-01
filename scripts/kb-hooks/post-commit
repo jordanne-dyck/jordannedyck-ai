@@ -3,16 +3,36 @@
 # Enabled with: git -C knowledge-base config core.hooksPath ../scripts/kb-hooks
 # Committing is the approval to reindex. Put [no-reindex] in the message to skip.
 # Add "expect: <phrase>" lines to the message to check new text reached the index.
+#
+# The ledger lint (scripts/ledger_lint.py, free) runs first on any commit that touches a .md file
+# or facts.yaml. When it finds a figure with no ledger row, the reindex does not run. Fix the
+# ledger or the chunk and commit again, or run scripts\reindex.ps1 by hand to reindex anyway.
+
+backend="$(git rev-parse --show-toplevel)/.."
+changed=$(git diff-tree --root --no-commit-id --name-only -r HEAD)
+
+if ! echo "$changed" | grep -q -e '\.md$' -e '^facts\.yaml$'; then
+  echo "[kb-hook] no .md files or facts.yaml in this commit, skipping the lint and the reindex"
+  exit 0
+fi
+
+"$backend/venv/Scripts/python.exe" "$backend/scripts/ledger_lint.py"
+lint=$?
 
 if git log -1 --format=%B | grep -q '\[no-reindex\]'; then
   echo "[kb-hook] [no-reindex] in message, skipping reindex"
   exit 0
 fi
 
-if ! git diff-tree --root --no-commit-id --name-only -r HEAD | grep -q '\.md$'; then
+if ! echo "$changed" | grep -q '\.md$'; then
   echo "[kb-hook] no .md files in this commit, skipping reindex"
   exit 0
 fi
 
+if [ "$lint" -ne 0 ]; then
+  echo "[kb-hook] ledger lint exited $lint, so the reindex did NOT run. The index is unchanged."
+  exit 0
+fi
+
 commit=$(git rev-parse --short HEAD)
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(git rev-parse --show-toplevel)/../scripts/reindex.ps1" -Commit "$commit"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$backend/scripts/reindex.ps1" -Commit "$commit"

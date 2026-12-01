@@ -15,6 +15,7 @@ Read that file before taking any action involving builds, cluster resources, or 
 - `uv.lock` — full pinned dependency tree (31 packages); used by Trivy for CVE scanning and by the container build
 - `engine/` — the answer pipeline (system prompt, fixed replies, follow-up rewrite, context layout, answer model call, citations and sources, project and timeline cards, live-answer labels, cost). The eval runners import it; `run_eval.py` and `citation_checks.py` re-export its names. The site still runs its own TypeScript copy until it calls `/chat`, so the MUST STAY IN SYNC rules and the drift checks still apply. Copied into the container image with `api_server.py` and `retrieval.py`.
 - `scripts/engine_parity.py` — runs `engine/` and the web repo's `lib/*.ts` (Node 22.18+) on every saved eval answer and lists every difference. Free. Run it after changing either side.
+- `scripts/ledger_lint.py` — fails when a figure in a knowledge-base chunk, `FIXED_LEAD` or CORE POSITIONING has no row in `knowledge-base/facts.yaml`, and prints file, chunk id and sentence. Free. The knowledge-base post-commit hook runs it on any commit touching a `.md` file or `facts.yaml`, and skips the reindex when it fails.
 - `scripts/embed_knowledge_faiss.py` — rebuilds the FAISS index from the knowledge base (run locally, then re-seed the cluster PVC)
 
 ## Key rules
