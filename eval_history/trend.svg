@@ -14,80 +14,83 @@
 <text class="t2" x="64" y="136.5" text-anchor="end">75%</text>
 <line class="grid" x1="70" x2="880" y1="90.0" y2="90.0"/>
 <text class="t2" x="64" y="94.0" text-anchor="end">100%</text>
-<polyline class="s0" fill="none" stroke-width="2" points="98.5,116.7 109.9,137.3 132.7,127.7 155.6,118.4 178.4,113.6 201.2,113.6 224.0,127.7 246.8,123.0 269.6,113.6 281.1,123.0 292.5,123.0 315.3,132.5 326.7,127.7 349.5,110.1 395.1,108.9 406.5,113.6 429.4,114.7 440.8,112.1 452.2,108.9 463.6,118.4 475.0,108.9 486.4,99.5 497.8,203.4 509.2,104.1 520.6,99.5 532.0,203.4 543.5,132.5 554.9,113.6 566.3,104.1 577.7,104.1 589.1,99.5 600.5,113.6 611.9,99.5 623.3,99.5 657.5,94.8 703.2,94.8 714.6,94.8 760.2,94.8 794.4,104.1 817.3,104.1 851.5,99.5" style="fill:none"/>
-<circle class="s0" cx="98.5" cy="116.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-16 model pass 1 (single, 102 answers): 84%</title></circle>
-<circle class="s0" cx="109.9" cy="137.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (single, 36 answers): 72%</title></circle>
-<circle class="s0" cx="132.7" cy="127.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (single, 36 answers): 78%</title></circle>
-<circle class="s0" cx="155.6" cy="118.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (single, 36 answers): 83%</title></circle>
-<circle class="s0" cx="178.4" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (single, 36 answers): 86%</title></circle>
-<circle class="s0" cx="201.2" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (single, 36 answers): 86%</title></circle>
-<circle class="s0" cx="224.0" cy="127.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (single, 36 answers): 78%</title></circle>
-<circle class="s0" cx="246.8" cy="123.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (single, 36 answers): 81%</title></circle>
-<circle class="s0" cx="269.6" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-A (single, 36 answers): 86%</title></circle>
-<circle class="s0" cx="281.1" cy="123.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-C (single, 36 answers): 81%</title></circle>
-<circle class="s0" cx="292.5" cy="123.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (single, 36 answers): 81%</title></circle>
-<circle class="s0" cx="315.3" cy="132.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d r2 (single, 36 answers): 75%</title></circle>
-<circle class="s0" cx="326.7" cy="127.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (single, 36 answers): 78%</title></circle>
-<circle class="s0" cx="349.5" cy="110.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 ff4d5612 labelled (single, 102 answers): 88%</title></circle>
-<circle class="s0" cx="395.1" cy="108.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): 89%</title></circle>
-<circle class="s0" cx="406.5" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 36 answers): 86%</title></circle>
-<circle class="s0" cx="429.4" cy="114.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 69 answers): 86%</title></circle>
-<circle class="s0" cx="440.8" cy="112.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 69 answers): 87%</title></circle>
-<circle class="s0" cx="452.2" cy="108.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): 89%</title></circle>
-<circle class="s0" cx="463.6" cy="118.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): 83%</title></circle>
-<circle class="s0" cx="475.0" cy="108.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): 89%</title></circle>
-<circle class="s0" cx="486.4" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 2fa2c4bb labelled (single, 36 answers): 94%</title></circle>
-<circle class="s0" cx="497.8" cy="203.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled timeline 9e1492bd (single, 18 answers): 33%</title></circle>
-<circle class="s0" cx="509.2" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled (single, 36 answers): 92%</title></circle>
-<circle class="s0" cx="520.6" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): 94%</title></circle>
-<circle class="s0" cx="532.0" cy="203.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled timeline (single, 6 answers): 33%</title></circle>
-<circle class="s0" cx="543.5" cy="132.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): 75%</title></circle>
-<circle class="s0" cx="554.9" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 92397316 labelled (single, 36 answers): 86%</title></circle>
-<circle class="s0" cx="566.3" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 f6a61205 labelled (single, 36 answers): 92%</title></circle>
-<circle class="s0" cx="577.7" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 091be540 labelled (single, 36 answers): 92%</title></circle>
-<circle class="s0" cx="589.1" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 09133344 labelled (single, 36 answers): 94%</title></circle>
-<circle class="s0" cx="600.5" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 91174512 labelled (single, 36 answers): 86%</title></circle>
-<circle class="s0" cx="611.9" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 dd326013 labelled (single, 36 answers): 94%</title></circle>
-<circle class="s0" cx="623.3" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 af0b6edc labelled (single, 36 answers): 94%</title></circle>
-<circle class="s0" cx="657.5" cy="94.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 dd326013 labelled (single, 36 answers): 97%</title></circle>
-<circle class="s0" cx="703.2" cy="94.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-07 dd326013 labelled (single, 36 answers): 97%</title></circle>
-<circle class="s0" cx="714.6" cy="94.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 dd326013 labelled (single, 36 answers): 97%</title></circle>
-<circle class="s0" cx="760.2" cy="94.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 20c6301d labelled (single, 36 answers): 97%</title></circle>
-<circle class="s0" cx="794.4" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 099eb3e4 labelled (single, 36 answers): 92%</title></circle>
-<circle class="s0" cx="817.3" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 a774a894 labelled (single, 36 answers): 92%</title></circle>
-<circle class="s0" cx="851.5" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 a94aeead labelled (single, 36 answers): 94%</title></circle>
-<polyline class="s1" fill="none" stroke-width="2" points="121.3,110.1 144.2,90.0 167.0,99.5 189.8,99.5 212.6,90.0 235.4,107.8 258.2,108.9 303.9,99.5 338.1,99.5 360.9,106.2 372.3,110.6 383.7,105.5 418.0,120.9 634.7,97.7 646.1,105.5 668.9,97.7 691.8,104.1 726.0,102.6 771.6,107.5 805.8,119.2 828.7,119.2 862.9,119.2" style="fill:none"/>
-<circle class="s1" cx="121.3" cy="110.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (multiturn, 17 answers): 88%</title></circle>
-<circle class="s1" cx="144.2" cy="90.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (multiturn, 17 answers): 100%</title></circle>
-<circle class="s1" cx="167.0" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (multiturn, 18 answers): 94%</title></circle>
-<circle class="s1" cx="189.8" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (multiturn, 18 answers): 94%</title></circle>
-<circle class="s1" cx="212.6" cy="90.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (multiturn, 18 answers): 100%</title></circle>
-<circle class="s1" cx="235.4" cy="107.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (multiturn, 19 answers): 90%</title></circle>
-<circle class="s1" cx="258.2" cy="108.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (multiturn, 18 answers): 89%</title></circle>
-<circle class="s1" cx="303.9" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (multiturn, 18 answers): 94%</title></circle>
-<circle class="s1" cx="338.1" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (multiturn, 18 answers): 94%</title></circle>
-<circle class="s1" cx="360.9" cy="106.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 multiturn ff4d5612 (multiturn, 21 answers): 90%</title></circle>
-<circle class="s1" cx="372.3" cy="110.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): 88%</title></circle>
-<circle class="s1" cx="383.7" cy="105.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): 91%</title></circle>
-<circle class="s1" cx="418.0" cy="120.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 multiturn f6a61205 (multiturn, 22 answers): 82%</title></circle>
-<circle class="s1" cx="634.7" cy="97.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn 7142b895 (multiturn, 22 answers): 96%</title></circle>
-<circle class="s1" cx="646.1" cy="105.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn dd326013 (multiturn, 22 answers): 91%</title></circle>
-<circle class="s1" cx="668.9" cy="97.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 22 answers): 96%</title></circle>
-<circle class="s1" cx="691.8" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 24 answers): 92%</title></circle>
-<circle class="s1" cx="726.0" cy="102.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 multiturn dd326013 (multiturn, 27 answers): 93%</title></circle>
-<circle class="s1" cx="771.6" cy="107.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 20c6301d (multiturn, 29 answers): 90%</title></circle>
-<circle class="s1" cx="805.8" cy="119.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 099eb3e4 (multiturn, 29 answers): 83%</title></circle>
-<circle class="s1" cx="828.7" cy="119.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn a774a894 (multiturn, 29 answers): 83%</title></circle>
-<circle class="s1" cx="862.9" cy="119.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 multiturn a94aeead (multiturn, 29 answers): 83%</title></circle>
-<polyline class="s2" fill="none" stroke-width="2" points="75.7,104.1 87.1,99.5 680.4,90.0 737.4,91.7 748.8,91.7 783.0,93.4 840.1,95.3 874.3,97.0" style="fill:none"/>
-<circle class="s2" cx="75.7" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-09-11 e2e local-route (e2e, 36 answers): 92%</title></circle>
-<circle class="s2" cx="87.1" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-09-11 e2e local-route r2 (e2e, 36 answers): 94%</title></circle>
-<circle class="s2" cx="680.4" cy="90.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 e2e dev (e2e, 36 answers): 100%</title></circle>
-<circle class="s2" cx="737.4" cy="91.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 e2e dev (e2e, 97 answers): 99%</title></circle>
-<circle class="s2" cx="748.8" cy="91.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-10 e2e dev (e2e, 97 answers): 99%</title></circle>
-<circle class="s2" cx="783.0" cy="93.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 e2e dev (e2e, 98 answers): 98%</title></circle>
-<circle class="s2" cx="840.1" cy="95.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 e2e dev (e2e, 98 answers): 97%</title></circle>
-<circle class="s2" cx="874.3" cy="97.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-18 e2e dev (e2e, 98 answers): 96%</title></circle>
+<polyline class="s0" fill="none" stroke-width="2" points="97.4,116.7 108.3,137.3 130.2,127.7 152.1,118.4 174.0,113.6 195.9,113.6 217.8,127.7 239.7,123.0 261.6,113.6 272.5,123.0 283.4,123.0 305.3,132.5 316.3,127.7 338.2,110.1 382.0,108.9 392.9,113.6 414.8,114.7 425.7,112.1 436.7,108.9 447.6,118.4 458.6,108.9 469.5,99.5 480.5,203.4 491.4,104.1 502.4,99.5 513.3,203.4 524.3,132.5 535.2,113.6 546.1,104.1 557.1,104.1 568.0,99.5 579.0,113.6 589.9,99.5 600.9,99.5 633.7,94.8 677.5,94.8 688.4,94.8 732.2,94.8 765.1,104.1 787.0,104.1 819.8,99.5 852.6,104.1" style="fill:none"/>
+<circle class="s0" cx="97.4" cy="116.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-16 model pass 1 (single, 102 answers): 84%</title></circle>
+<circle class="s0" cx="108.3" cy="137.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (single, 36 answers): 72%</title></circle>
+<circle class="s0" cx="130.2" cy="127.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (single, 36 answers): 78%</title></circle>
+<circle class="s0" cx="152.1" cy="118.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (single, 36 answers): 83%</title></circle>
+<circle class="s0" cx="174.0" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (single, 36 answers): 86%</title></circle>
+<circle class="s0" cx="195.9" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (single, 36 answers): 86%</title></circle>
+<circle class="s0" cx="217.8" cy="127.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (single, 36 answers): 78%</title></circle>
+<circle class="s0" cx="239.7" cy="123.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (single, 36 answers): 81%</title></circle>
+<circle class="s0" cx="261.6" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-A (single, 36 answers): 86%</title></circle>
+<circle class="s0" cx="272.5" cy="123.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-C (single, 36 answers): 81%</title></circle>
+<circle class="s0" cx="283.4" cy="123.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (single, 36 answers): 81%</title></circle>
+<circle class="s0" cx="305.3" cy="132.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d r2 (single, 36 answers): 75%</title></circle>
+<circle class="s0" cx="316.3" cy="127.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (single, 36 answers): 78%</title></circle>
+<circle class="s0" cx="338.2" cy="110.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 ff4d5612 labelled (single, 102 answers): 88%</title></circle>
+<circle class="s0" cx="382.0" cy="108.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): 89%</title></circle>
+<circle class="s0" cx="392.9" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 36 answers): 86%</title></circle>
+<circle class="s0" cx="414.8" cy="114.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 69 answers): 86%</title></circle>
+<circle class="s0" cx="425.7" cy="112.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 69 answers): 87%</title></circle>
+<circle class="s0" cx="436.7" cy="108.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): 89%</title></circle>
+<circle class="s0" cx="447.6" cy="118.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): 83%</title></circle>
+<circle class="s0" cx="458.6" cy="108.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): 89%</title></circle>
+<circle class="s0" cx="469.5" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 2fa2c4bb labelled (single, 36 answers): 94%</title></circle>
+<circle class="s0" cx="480.5" cy="203.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled timeline 9e1492bd (single, 18 answers): 33%</title></circle>
+<circle class="s0" cx="491.4" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled (single, 36 answers): 92%</title></circle>
+<circle class="s0" cx="502.4" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): 94%</title></circle>
+<circle class="s0" cx="513.3" cy="203.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled timeline (single, 6 answers): 33%</title></circle>
+<circle class="s0" cx="524.3" cy="132.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): 75%</title></circle>
+<circle class="s0" cx="535.2" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 92397316 labelled (single, 36 answers): 86%</title></circle>
+<circle class="s0" cx="546.1" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 f6a61205 labelled (single, 36 answers): 92%</title></circle>
+<circle class="s0" cx="557.1" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 091be540 labelled (single, 36 answers): 92%</title></circle>
+<circle class="s0" cx="568.0" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 09133344 labelled (single, 36 answers): 94%</title></circle>
+<circle class="s0" cx="579.0" cy="113.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 91174512 labelled (single, 36 answers): 86%</title></circle>
+<circle class="s0" cx="589.9" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 dd326013 labelled (single, 36 answers): 94%</title></circle>
+<circle class="s0" cx="600.9" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 af0b6edc labelled (single, 36 answers): 94%</title></circle>
+<circle class="s0" cx="633.7" cy="94.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 dd326013 labelled (single, 36 answers): 97%</title></circle>
+<circle class="s0" cx="677.5" cy="94.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-07 dd326013 labelled (single, 36 answers): 97%</title></circle>
+<circle class="s0" cx="688.4" cy="94.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 dd326013 labelled (single, 36 answers): 97%</title></circle>
+<circle class="s0" cx="732.2" cy="94.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 20c6301d labelled (single, 36 answers): 97%</title></circle>
+<circle class="s0" cx="765.1" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 099eb3e4 labelled (single, 36 answers): 92%</title></circle>
+<circle class="s0" cx="787.0" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 a774a894 labelled (single, 36 answers): 92%</title></circle>
+<circle class="s0" cx="819.8" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 a94aeead labelled (single, 36 answers): 94%</title></circle>
+<circle class="s0" cx="852.6" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-12-03 8bf03b08 labelled (single, 36 answers): 92%</title></circle>
+<polyline class="s1" fill="none" stroke-width="2" points="119.3,110.1 141.1,90.0 163.0,99.5 184.9,99.5 206.8,90.0 228.7,107.8 250.6,108.9 294.4,99.5 327.2,99.5 349.1,106.2 360.1,110.6 371.0,105.5 403.9,120.9 611.8,97.7 622.8,105.5 644.7,97.7 666.6,104.1 699.4,102.6 743.2,107.5 776.0,119.2 797.9,119.2 830.7,119.2 874.5,107.5" style="fill:none"/>
+<circle class="s1" cx="119.3" cy="110.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (multiturn, 17 answers): 88%</title></circle>
+<circle class="s1" cx="141.1" cy="90.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (multiturn, 17 answers): 100%</title></circle>
+<circle class="s1" cx="163.0" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (multiturn, 18 answers): 94%</title></circle>
+<circle class="s1" cx="184.9" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (multiturn, 18 answers): 94%</title></circle>
+<circle class="s1" cx="206.8" cy="90.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (multiturn, 18 answers): 100%</title></circle>
+<circle class="s1" cx="228.7" cy="107.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (multiturn, 19 answers): 90%</title></circle>
+<circle class="s1" cx="250.6" cy="108.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (multiturn, 18 answers): 89%</title></circle>
+<circle class="s1" cx="294.4" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (multiturn, 18 answers): 94%</title></circle>
+<circle class="s1" cx="327.2" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (multiturn, 18 answers): 94%</title></circle>
+<circle class="s1" cx="349.1" cy="106.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 multiturn ff4d5612 (multiturn, 21 answers): 90%</title></circle>
+<circle class="s1" cx="360.1" cy="110.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): 88%</title></circle>
+<circle class="s1" cx="371.0" cy="105.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): 91%</title></circle>
+<circle class="s1" cx="403.9" cy="120.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 multiturn f6a61205 (multiturn, 22 answers): 82%</title></circle>
+<circle class="s1" cx="611.8" cy="97.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn 7142b895 (multiturn, 22 answers): 96%</title></circle>
+<circle class="s1" cx="622.8" cy="105.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn dd326013 (multiturn, 22 answers): 91%</title></circle>
+<circle class="s1" cx="644.7" cy="97.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 22 answers): 96%</title></circle>
+<circle class="s1" cx="666.6" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 24 answers): 92%</title></circle>
+<circle class="s1" cx="699.4" cy="102.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 multiturn dd326013 (multiturn, 27 answers): 93%</title></circle>
+<circle class="s1" cx="743.2" cy="107.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 20c6301d (multiturn, 29 answers): 90%</title></circle>
+<circle class="s1" cx="776.0" cy="119.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 099eb3e4 (multiturn, 29 answers): 83%</title></circle>
+<circle class="s1" cx="797.9" cy="119.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn a774a894 (multiturn, 29 answers): 83%</title></circle>
+<circle class="s1" cx="830.7" cy="119.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 multiturn a94aeead (multiturn, 29 answers): 83%</title></circle>
+<circle class="s1" cx="874.5" cy="107.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-12-03 multiturn 8bf03b08 (multiturn, 29 answers): 90%</title></circle>
+<polyline class="s2" fill="none" stroke-width="2" points="75.5,104.1 86.4,99.5 655.6,90.0 710.3,91.7 721.3,91.7 754.1,93.4 808.9,95.3 841.7,97.0 863.6,103.8" style="fill:none"/>
+<circle class="s2" cx="75.5" cy="104.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-09-11 e2e local-route (e2e, 36 answers): 92%</title></circle>
+<circle class="s2" cx="86.4" cy="99.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-09-11 e2e local-route r2 (e2e, 36 answers): 94%</title></circle>
+<circle class="s2" cx="655.6" cy="90.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 e2e dev (e2e, 36 answers): 100%</title></circle>
+<circle class="s2" cx="710.3" cy="91.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 e2e dev (e2e, 97 answers): 99%</title></circle>
+<circle class="s2" cx="721.3" cy="91.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-10 e2e dev (e2e, 97 answers): 99%</title></circle>
+<circle class="s2" cx="754.1" cy="93.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 e2e dev (e2e, 98 answers): 98%</title></circle>
+<circle class="s2" cx="808.9" cy="95.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 e2e dev (e2e, 98 answers): 97%</title></circle>
+<circle class="s2" cx="841.7" cy="97.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-18 e2e dev (e2e, 98 answers): 96%</title></circle>
+<circle class="s2" cx="863.6" cy="103.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-12-03 e2e dev (e2e, 99 answers): 92%</title></circle>
 <text class="t1" x="70" y="298" font-weight="600">Latency, p95 (seconds)</text>
 <line class="grid" x1="70" x2="880" y1="476.0" y2="476.0"/>
 <text class="t2" x="64" y="480.0" text-anchor="end">0.0</text>
@@ -99,80 +102,83 @@
 <text class="t2" x="64" y="352.5" text-anchor="end">8.9</text>
 <line class="grid" x1="70" x2="880" y1="306.0" y2="306.0"/>
 <text class="t2" x="64" y="310.0" text-anchor="end">11.9</text>
-<polyline class="s0" fill="none" stroke-width="2" points="98.5,425.9 109.9,406.6 132.7,420.2 155.6,434.2 178.4,432.8 201.2,381.0 224.0,432.5 246.8,424.1 269.6,421.5 281.1,408.6 292.5,431.6 315.3,426.5 326.7,435.6 349.5,429.9 395.1,421.5 406.5,437.2 429.4,383.1 440.8,395.9 452.2,426.3 463.6,400.3 475.0,404.9 486.4,403.2 497.8,443.9 509.2,440.1 520.6,425.3 532.0,444.2 543.5,407.0 554.9,403.3 566.3,409.0 577.7,377.3 589.1,407.7 600.5,387.9 611.9,402.3 623.3,408.0 657.5,377.4 703.2,437.4 714.6,403.9 760.2,410.0 794.4,336.9 817.3,437.8 851.5,432.5" style="fill:none"/>
-<circle class="s0" cx="98.5" cy="425.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-16 model pass 1 (single, 102 answers): 3.5</title></circle>
-<circle class="s0" cx="109.9" cy="406.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (single, 36 answers): 4.8</title></circle>
-<circle class="s0" cx="132.7" cy="420.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (single, 36 answers): 3.9</title></circle>
-<circle class="s0" cx="155.6" cy="434.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (single, 36 answers): 2.9</title></circle>
-<circle class="s0" cx="178.4" cy="432.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (single, 36 answers): 3.0</title></circle>
-<circle class="s0" cx="201.2" cy="381.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (single, 36 answers): 6.6</title></circle>
-<circle class="s0" cx="224.0" cy="432.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (single, 36 answers): 3.0</title></circle>
-<circle class="s0" cx="246.8" cy="424.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (single, 36 answers): 3.6</title></circle>
-<circle class="s0" cx="269.6" cy="421.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-A (single, 36 answers): 3.8</title></circle>
-<circle class="s0" cx="281.1" cy="408.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-C (single, 36 answers): 4.7</title></circle>
-<circle class="s0" cx="292.5" cy="431.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (single, 36 answers): 3.1</title></circle>
-<circle class="s0" cx="315.3" cy="426.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d r2 (single, 36 answers): 3.5</title></circle>
-<circle class="s0" cx="326.7" cy="435.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (single, 36 answers): 2.8</title></circle>
-<circle class="s0" cx="349.5" cy="429.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 ff4d5612 labelled (single, 102 answers): 3.2</title></circle>
-<circle class="s0" cx="395.1" cy="421.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): 3.8</title></circle>
-<circle class="s0" cx="406.5" cy="437.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 36 answers): 2.7</title></circle>
-<circle class="s0" cx="429.4" cy="383.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 69 answers): 6.5</title></circle>
-<circle class="s0" cx="440.8" cy="395.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 69 answers): 5.6</title></circle>
-<circle class="s0" cx="452.2" cy="426.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): 3.5</title></circle>
-<circle class="s0" cx="463.6" cy="400.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): 5.3</title></circle>
-<circle class="s0" cx="475.0" cy="404.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): 5.0</title></circle>
-<circle class="s0" cx="486.4" cy="403.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 2fa2c4bb labelled (single, 36 answers): 5.1</title></circle>
-<circle class="s0" cx="497.8" cy="443.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled timeline 9e1492bd (single, 18 answers): 2.2</title></circle>
-<circle class="s0" cx="509.2" cy="440.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled (single, 36 answers): 2.5</title></circle>
-<circle class="s0" cx="520.6" cy="425.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): 3.5</title></circle>
-<circle class="s0" cx="532.0" cy="444.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled timeline (single, 6 answers): 2.2</title></circle>
-<circle class="s0" cx="543.5" cy="407.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): 4.8</title></circle>
-<circle class="s0" cx="554.9" cy="403.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 92397316 labelled (single, 36 answers): 5.1</title></circle>
-<circle class="s0" cx="566.3" cy="409.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 f6a61205 labelled (single, 36 answers): 4.7</title></circle>
-<circle class="s0" cx="577.7" cy="377.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 091be540 labelled (single, 36 answers): 6.9</title></circle>
-<circle class="s0" cx="589.1" cy="407.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 09133344 labelled (single, 36 answers): 4.8</title></circle>
-<circle class="s0" cx="600.5" cy="387.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 91174512 labelled (single, 36 answers): 6.2</title></circle>
-<circle class="s0" cx="611.9" cy="402.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 dd326013 labelled (single, 36 answers): 5.2</title></circle>
-<circle class="s0" cx="623.3" cy="408.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 af0b6edc labelled (single, 36 answers): 4.8</title></circle>
-<circle class="s0" cx="657.5" cy="377.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 dd326013 labelled (single, 36 answers): 6.9</title></circle>
-<circle class="s0" cx="703.2" cy="437.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-07 dd326013 labelled (single, 36 answers): 2.7</title></circle>
-<circle class="s0" cx="714.6" cy="403.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 dd326013 labelled (single, 36 answers): 5.0</title></circle>
-<circle class="s0" cx="760.2" cy="410.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 20c6301d labelled (single, 36 answers): 4.6</title></circle>
-<circle class="s0" cx="794.4" cy="336.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 099eb3e4 labelled (single, 36 answers): 9.7</title></circle>
-<circle class="s0" cx="817.3" cy="437.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 a774a894 labelled (single, 36 answers): 2.7</title></circle>
-<circle class="s0" cx="851.5" cy="432.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 a94aeead labelled (single, 36 answers): 3.0</title></circle>
-<polyline class="s1" fill="none" stroke-width="2" points="121.3,420.5 144.2,417.8 167.0,436.1 189.8,433.2 212.6,392.4 235.4,429.4 258.2,426.3 303.9,428.9 338.1,438.2 360.9,436.2 372.3,427.1 383.7,436.9 418.0,440.4 634.7,415.6 646.1,419.6 668.9,321.5 691.8,416.9 726.0,418.9 771.6,427.2 805.8,401.9 828.7,429.2 862.9,403.7" style="fill:none"/>
-<circle class="s1" cx="121.3" cy="420.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (multiturn, 17 answers): 3.9</title></circle>
-<circle class="s1" cx="144.2" cy="417.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (multiturn, 17 answers): 4.1</title></circle>
-<circle class="s1" cx="167.0" cy="436.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (multiturn, 18 answers): 2.8</title></circle>
-<circle class="s1" cx="189.8" cy="433.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (multiturn, 18 answers): 3.0</title></circle>
-<circle class="s1" cx="212.6" cy="392.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (multiturn, 18 answers): 5.8</title></circle>
-<circle class="s1" cx="235.4" cy="429.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (multiturn, 19 answers): 3.3</title></circle>
-<circle class="s1" cx="258.2" cy="426.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (multiturn, 18 answers): 3.5</title></circle>
-<circle class="s1" cx="303.9" cy="428.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (multiturn, 18 answers): 3.3</title></circle>
-<circle class="s1" cx="338.1" cy="438.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (multiturn, 18 answers): 2.6</title></circle>
-<circle class="s1" cx="360.9" cy="436.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 multiturn ff4d5612 (multiturn, 21 answers): 2.8</title></circle>
-<circle class="s1" cx="372.3" cy="427.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): 3.4</title></circle>
-<circle class="s1" cx="383.7" cy="436.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): 2.7</title></circle>
-<circle class="s1" cx="418.0" cy="440.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 multiturn f6a61205 (multiturn, 22 answers): 2.5</title></circle>
-<circle class="s1" cx="634.7" cy="415.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn 7142b895 (multiturn, 22 answers): 4.2</title></circle>
-<circle class="s1" cx="646.1" cy="419.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn dd326013 (multiturn, 22 answers): 3.9</title></circle>
-<circle class="s1" cx="668.9" cy="321.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 22 answers): 10.8</title></circle>
-<circle class="s1" cx="691.8" cy="416.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 24 answers): 4.1</title></circle>
-<circle class="s1" cx="726.0" cy="418.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 multiturn dd326013 (multiturn, 27 answers): 4.0</title></circle>
-<circle class="s1" cx="771.6" cy="427.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 20c6301d (multiturn, 29 answers): 3.4</title></circle>
-<circle class="s1" cx="805.8" cy="401.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 099eb3e4 (multiturn, 29 answers): 5.2</title></circle>
-<circle class="s1" cx="828.7" cy="429.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn a774a894 (multiturn, 29 answers): 3.3</title></circle>
-<circle class="s1" cx="862.9" cy="403.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 multiturn a94aeead (multiturn, 29 answers): 5.0</title></circle>
-<polyline class="s2" fill="none" stroke-width="2" points="75.7,428.2 87.1,422.8 680.4,408.3 737.4,410.6 748.8,414.6 783.0,418.0 840.1,431.5 874.3,423.1" style="fill:none"/>
-<circle class="s2" cx="75.7" cy="428.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-09-11 e2e local-route (e2e, 36 answers): 3.3</title></circle>
-<circle class="s2" cx="87.1" cy="422.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-09-11 e2e local-route r2 (e2e, 36 answers): 3.7</title></circle>
-<circle class="s2" cx="680.4" cy="408.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 e2e dev (e2e, 36 answers): 4.7</title></circle>
-<circle class="s2" cx="737.4" cy="410.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 e2e dev (e2e, 97 answers): 4.6</title></circle>
-<circle class="s2" cx="748.8" cy="414.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-10 e2e dev (e2e, 97 answers): 4.3</title></circle>
-<circle class="s2" cx="783.0" cy="418.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 e2e dev (e2e, 98 answers): 4.0</title></circle>
-<circle class="s2" cx="840.1" cy="431.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 e2e dev (e2e, 98 answers): 3.1</title></circle>
-<circle class="s2" cx="874.3" cy="423.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-18 e2e dev (e2e, 98 answers): 3.7</title></circle>
+<polyline class="s0" fill="none" stroke-width="2" points="97.4,425.9 108.3,406.6 130.2,420.2 152.1,434.2 174.0,432.8 195.9,381.0 217.8,432.5 239.7,424.1 261.6,421.5 272.5,408.6 283.4,431.6 305.3,426.5 316.3,435.6 338.2,429.9 382.0,421.5 392.9,437.2 414.8,383.1 425.7,395.9 436.7,426.3 447.6,400.3 458.6,404.9 469.5,403.2 480.5,443.9 491.4,440.1 502.4,425.3 513.3,444.2 524.3,407.0 535.2,403.3 546.1,409.0 557.1,377.3 568.0,407.7 579.0,387.9 589.9,402.3 600.9,408.0 633.7,377.4 677.5,437.4 688.4,403.9 732.2,410.0 765.1,336.9 787.0,437.8 819.8,432.5 852.6,421.5" style="fill:none"/>
+<circle class="s0" cx="97.4" cy="425.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-16 model pass 1 (single, 102 answers): 3.5</title></circle>
+<circle class="s0" cx="108.3" cy="406.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (single, 36 answers): 4.8</title></circle>
+<circle class="s0" cx="130.2" cy="420.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (single, 36 answers): 3.9</title></circle>
+<circle class="s0" cx="152.1" cy="434.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (single, 36 answers): 2.9</title></circle>
+<circle class="s0" cx="174.0" cy="432.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (single, 36 answers): 3.0</title></circle>
+<circle class="s0" cx="195.9" cy="381.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (single, 36 answers): 6.6</title></circle>
+<circle class="s0" cx="217.8" cy="432.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (single, 36 answers): 3.0</title></circle>
+<circle class="s0" cx="239.7" cy="424.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (single, 36 answers): 3.6</title></circle>
+<circle class="s0" cx="261.6" cy="421.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-A (single, 36 answers): 3.8</title></circle>
+<circle class="s0" cx="272.5" cy="408.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-C (single, 36 answers): 4.7</title></circle>
+<circle class="s0" cx="283.4" cy="431.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (single, 36 answers): 3.1</title></circle>
+<circle class="s0" cx="305.3" cy="426.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d r2 (single, 36 answers): 3.5</title></circle>
+<circle class="s0" cx="316.3" cy="435.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (single, 36 answers): 2.8</title></circle>
+<circle class="s0" cx="338.2" cy="429.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 ff4d5612 labelled (single, 102 answers): 3.2</title></circle>
+<circle class="s0" cx="382.0" cy="421.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): 3.8</title></circle>
+<circle class="s0" cx="392.9" cy="437.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 36 answers): 2.7</title></circle>
+<circle class="s0" cx="414.8" cy="383.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 69 answers): 6.5</title></circle>
+<circle class="s0" cx="425.7" cy="395.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 69 answers): 5.6</title></circle>
+<circle class="s0" cx="436.7" cy="426.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): 3.5</title></circle>
+<circle class="s0" cx="447.6" cy="400.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): 5.3</title></circle>
+<circle class="s0" cx="458.6" cy="404.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): 5.0</title></circle>
+<circle class="s0" cx="469.5" cy="403.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 2fa2c4bb labelled (single, 36 answers): 5.1</title></circle>
+<circle class="s0" cx="480.5" cy="443.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled timeline 9e1492bd (single, 18 answers): 2.2</title></circle>
+<circle class="s0" cx="491.4" cy="440.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled (single, 36 answers): 2.5</title></circle>
+<circle class="s0" cx="502.4" cy="425.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): 3.5</title></circle>
+<circle class="s0" cx="513.3" cy="444.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled timeline (single, 6 answers): 2.2</title></circle>
+<circle class="s0" cx="524.3" cy="407.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): 4.8</title></circle>
+<circle class="s0" cx="535.2" cy="403.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 92397316 labelled (single, 36 answers): 5.1</title></circle>
+<circle class="s0" cx="546.1" cy="409.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 f6a61205 labelled (single, 36 answers): 4.7</title></circle>
+<circle class="s0" cx="557.1" cy="377.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 091be540 labelled (single, 36 answers): 6.9</title></circle>
+<circle class="s0" cx="568.0" cy="407.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 09133344 labelled (single, 36 answers): 4.8</title></circle>
+<circle class="s0" cx="579.0" cy="387.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 91174512 labelled (single, 36 answers): 6.2</title></circle>
+<circle class="s0" cx="589.9" cy="402.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 dd326013 labelled (single, 36 answers): 5.2</title></circle>
+<circle class="s0" cx="600.9" cy="408.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 af0b6edc labelled (single, 36 answers): 4.8</title></circle>
+<circle class="s0" cx="633.7" cy="377.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 dd326013 labelled (single, 36 answers): 6.9</title></circle>
+<circle class="s0" cx="677.5" cy="437.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-07 dd326013 labelled (single, 36 answers): 2.7</title></circle>
+<circle class="s0" cx="688.4" cy="403.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 dd326013 labelled (single, 36 answers): 5.0</title></circle>
+<circle class="s0" cx="732.2" cy="410.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 20c6301d labelled (single, 36 answers): 4.6</title></circle>
+<circle class="s0" cx="765.1" cy="336.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 099eb3e4 labelled (single, 36 answers): 9.7</title></circle>
+<circle class="s0" cx="787.0" cy="437.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 a774a894 labelled (single, 36 answers): 2.7</title></circle>
+<circle class="s0" cx="819.8" cy="432.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 a94aeead labelled (single, 36 answers): 3.0</title></circle>
+<circle class="s0" cx="852.6" cy="421.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-12-03 8bf03b08 labelled (single, 36 answers): 3.8</title></circle>
+<polyline class="s1" fill="none" stroke-width="2" points="119.3,420.5 141.1,417.8 163.0,436.1 184.9,433.2 206.8,392.4 228.7,429.4 250.6,426.3 294.4,428.9 327.2,438.2 349.1,436.2 360.1,427.1 371.0,436.9 403.9,440.4 611.8,415.6 622.8,419.6 644.7,321.5 666.6,416.9 699.4,418.9 743.2,427.2 776.0,401.9 797.9,429.2 830.7,403.7 874.5,419.5" style="fill:none"/>
+<circle class="s1" cx="119.3" cy="420.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (multiturn, 17 answers): 3.9</title></circle>
+<circle class="s1" cx="141.1" cy="417.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (multiturn, 17 answers): 4.1</title></circle>
+<circle class="s1" cx="163.0" cy="436.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (multiturn, 18 answers): 2.8</title></circle>
+<circle class="s1" cx="184.9" cy="433.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (multiturn, 18 answers): 3.0</title></circle>
+<circle class="s1" cx="206.8" cy="392.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (multiturn, 18 answers): 5.8</title></circle>
+<circle class="s1" cx="228.7" cy="429.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (multiturn, 19 answers): 3.3</title></circle>
+<circle class="s1" cx="250.6" cy="426.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (multiturn, 18 answers): 3.5</title></circle>
+<circle class="s1" cx="294.4" cy="428.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (multiturn, 18 answers): 3.3</title></circle>
+<circle class="s1" cx="327.2" cy="438.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (multiturn, 18 answers): 2.6</title></circle>
+<circle class="s1" cx="349.1" cy="436.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 multiturn ff4d5612 (multiturn, 21 answers): 2.8</title></circle>
+<circle class="s1" cx="360.1" cy="427.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): 3.4</title></circle>
+<circle class="s1" cx="371.0" cy="436.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): 2.7</title></circle>
+<circle class="s1" cx="403.9" cy="440.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 multiturn f6a61205 (multiturn, 22 answers): 2.5</title></circle>
+<circle class="s1" cx="611.8" cy="415.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn 7142b895 (multiturn, 22 answers): 4.2</title></circle>
+<circle class="s1" cx="622.8" cy="419.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn dd326013 (multiturn, 22 answers): 3.9</title></circle>
+<circle class="s1" cx="644.7" cy="321.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 22 answers): 10.8</title></circle>
+<circle class="s1" cx="666.6" cy="416.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 24 answers): 4.1</title></circle>
+<circle class="s1" cx="699.4" cy="418.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 multiturn dd326013 (multiturn, 27 answers): 4.0</title></circle>
+<circle class="s1" cx="743.2" cy="427.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 20c6301d (multiturn, 29 answers): 3.4</title></circle>
+<circle class="s1" cx="776.0" cy="401.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 099eb3e4 (multiturn, 29 answers): 5.2</title></circle>
+<circle class="s1" cx="797.9" cy="429.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn a774a894 (multiturn, 29 answers): 3.3</title></circle>
+<circle class="s1" cx="830.7" cy="403.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 multiturn a94aeead (multiturn, 29 answers): 5.0</title></circle>
+<circle class="s1" cx="874.5" cy="419.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-12-03 multiturn 8bf03b08 (multiturn, 29 answers): 4.0</title></circle>
+<polyline class="s2" fill="none" stroke-width="2" points="75.5,428.2 86.4,422.8 655.6,408.3 710.3,410.6 721.3,414.6 754.1,418.0 808.9,431.5 841.7,423.1 863.6,415.8" style="fill:none"/>
+<circle class="s2" cx="75.5" cy="428.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-09-11 e2e local-route (e2e, 36 answers): 3.3</title></circle>
+<circle class="s2" cx="86.4" cy="422.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-09-11 e2e local-route r2 (e2e, 36 answers): 3.7</title></circle>
+<circle class="s2" cx="655.6" cy="408.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 e2e dev (e2e, 36 answers): 4.7</title></circle>
+<circle class="s2" cx="710.3" cy="410.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 e2e dev (e2e, 97 answers): 4.6</title></circle>
+<circle class="s2" cx="721.3" cy="414.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-10 e2e dev (e2e, 97 answers): 4.3</title></circle>
+<circle class="s2" cx="754.1" cy="418.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 e2e dev (e2e, 98 answers): 4.0</title></circle>
+<circle class="s2" cx="808.9" cy="431.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 e2e dev (e2e, 98 answers): 3.1</title></circle>
+<circle class="s2" cx="841.7" cy="423.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-18 e2e dev (e2e, 98 answers): 3.7</title></circle>
+<circle class="s2" cx="863.6" cy="415.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-12-03 e2e dev (e2e, 99 answers): 4.2</title></circle>
 <text class="t1" x="70" y="514" font-weight="600">Cost per answer (USD)</text>
 <line class="grid" x1="70" x2="880" y1="692.0" y2="692.0"/>
 <text class="t2" x="64" y="696.0" text-anchor="end">$0.0000</text>
@@ -184,142 +190,147 @@
 <text class="t2" x="64" y="568.5" text-anchor="end">$0.0101</text>
 <line class="grid" x1="70" x2="880" y1="522.0" y2="522.0"/>
 <text class="t2" x="64" y="526.0" text-anchor="end">$0.0135</text>
-<polyline class="s0" fill="none" stroke-width="2" points="98.5,572.5 109.9,573.1 132.7,573.9 155.6,570.6 178.4,568.6 201.2,570.6 224.0,573.5 246.8,576.0 269.6,570.2 281.1,570.2 292.5,570.1 315.3,570.0 326.7,570.0 349.5,568.7 395.1,569.5 406.5,566.5 429.4,569.0 440.8,566.6 452.2,569.0 463.6,562.5 475.0,558.6 486.4,557.7 497.8,556.8 509.2,555.5 520.6,555.2 532.0,552.3 543.5,555.2 554.9,554.8 566.3,565.7 577.7,558.6 589.1,557.9 600.5,557.1 611.9,554.3 623.3,554.4 657.5,555.2 703.2,554.7 714.6,555.4 760.2,552.9 794.4,548.3 817.3,550.6 851.5,545.7" style="fill:none"/>
-<circle class="s0" cx="98.5" cy="572.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-16 model pass 1 (single, 102 answers): $0.0095</title></circle>
-<circle class="s0" cx="109.9" cy="573.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (single, 36 answers): $0.0095</title></circle>
-<circle class="s0" cx="132.7" cy="573.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (single, 36 answers): $0.0094</title></circle>
-<circle class="s0" cx="155.6" cy="570.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (single, 36 answers): $0.0097</title></circle>
-<circle class="s0" cx="178.4" cy="568.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (single, 36 answers): $0.0098</title></circle>
-<circle class="s0" cx="201.2" cy="570.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (single, 36 answers): $0.0097</title></circle>
-<circle class="s0" cx="224.0" cy="573.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (single, 36 answers): $0.0094</title></circle>
-<circle class="s0" cx="246.8" cy="576.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (single, 36 answers): $0.0092</title></circle>
-<circle class="s0" cx="269.6" cy="570.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-A (single, 36 answers): $0.0097</title></circle>
-<circle class="s0" cx="281.1" cy="570.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-C (single, 36 answers): $0.0097</title></circle>
-<circle class="s0" cx="292.5" cy="570.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (single, 36 answers): $0.0097</title></circle>
-<circle class="s0" cx="315.3" cy="570.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d r2 (single, 36 answers): $0.0097</title></circle>
-<circle class="s0" cx="326.7" cy="570.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (single, 36 answers): $0.0097</title></circle>
-<circle class="s0" cx="349.5" cy="568.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 ff4d5612 labelled (single, 102 answers): $0.0098</title></circle>
-<circle class="s0" cx="395.1" cy="569.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): $0.0097</title></circle>
-<circle class="s0" cx="406.5" cy="566.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 36 answers): $0.0100</title></circle>
-<circle class="s0" cx="429.4" cy="569.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 69 answers): $0.0098</title></circle>
-<circle class="s0" cx="440.8" cy="566.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 69 answers): $0.0100</title></circle>
-<circle class="s0" cx="452.2" cy="569.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): $0.0098</title></circle>
-<circle class="s0" cx="463.6" cy="562.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): $0.0103</title></circle>
-<circle class="s0" cx="475.0" cy="558.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): $0.0106</title></circle>
-<circle class="s0" cx="486.4" cy="557.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 2fa2c4bb labelled (single, 36 answers): $0.0107</title></circle>
-<circle class="s0" cx="497.8" cy="556.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled timeline 9e1492bd (single, 18 answers): $0.0108</title></circle>
-<circle class="s0" cx="509.2" cy="555.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled (single, 36 answers): $0.0109</title></circle>
-<circle class="s0" cx="520.6" cy="555.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): $0.0109</title></circle>
-<circle class="s0" cx="532.0" cy="552.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled timeline (single, 6 answers): $0.0111</title></circle>
-<circle class="s0" cx="543.5" cy="555.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): $0.0109</title></circle>
-<circle class="s0" cx="554.9" cy="554.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 92397316 labelled (single, 36 answers): $0.0109</title></circle>
-<circle class="s0" cx="566.3" cy="565.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 f6a61205 labelled (single, 36 answers): $0.0100</title></circle>
-<circle class="s0" cx="577.7" cy="558.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 091be540 labelled (single, 36 answers): $0.0106</title></circle>
-<circle class="s0" cx="589.1" cy="557.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 09133344 labelled (single, 36 answers): $0.0107</title></circle>
-<circle class="s0" cx="600.5" cy="557.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 91174512 labelled (single, 36 answers): $0.0107</title></circle>
-<circle class="s0" cx="611.9" cy="554.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 dd326013 labelled (single, 36 answers): $0.0110</title></circle>
-<circle class="s0" cx="623.3" cy="554.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 af0b6edc labelled (single, 36 answers): $0.0109</title></circle>
-<circle class="s0" cx="657.5" cy="555.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 dd326013 labelled (single, 36 answers): $0.0109</title></circle>
-<circle class="s0" cx="703.2" cy="554.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-07 dd326013 labelled (single, 36 answers): $0.0109</title></circle>
-<circle class="s0" cx="714.6" cy="555.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 dd326013 labelled (single, 36 answers): $0.0109</title></circle>
-<circle class="s0" cx="760.2" cy="552.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 20c6301d labelled (single, 36 answers): $0.0111</title></circle>
-<circle class="s0" cx="794.4" cy="548.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 099eb3e4 labelled (single, 36 answers): $0.0114</title></circle>
-<circle class="s0" cx="817.3" cy="550.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 a774a894 labelled (single, 36 answers): $0.0112</title></circle>
-<circle class="s0" cx="851.5" cy="545.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 a94aeead labelled (single, 36 answers): $0.0116</title></circle>
-<polyline class="s1" fill="none" stroke-width="2" points="121.3,571.8 144.2,572.8 167.0,569.0 189.8,564.5 212.6,566.1 235.4,570.9 258.2,569.5 303.9,568.1 338.1,567.2 360.9,570.0 372.3,569.1 383.7,571.1 418.0,569.5 634.7,550.9 646.1,550.5 668.9,551.5 691.8,550.1 726.0,548.3 771.6,545.7 805.8,537.5 828.7,542.4 862.9,538.1" style="fill:none"/>
-<circle class="s1" cx="121.3" cy="571.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (multiturn, 17 answers): $0.0096</title></circle>
-<circle class="s1" cx="144.2" cy="572.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (multiturn, 17 answers): $0.0095</title></circle>
-<circle class="s1" cx="167.0" cy="569.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (multiturn, 18 answers): $0.0098</title></circle>
-<circle class="s1" cx="189.8" cy="564.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (multiturn, 18 answers): $0.0101</title></circle>
-<circle class="s1" cx="212.6" cy="566.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (multiturn, 18 answers): $0.0100</title></circle>
-<circle class="s1" cx="235.4" cy="570.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (multiturn, 19 answers): $0.0096</title></circle>
-<circle class="s1" cx="258.2" cy="569.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (multiturn, 18 answers): $0.0097</title></circle>
-<circle class="s1" cx="303.9" cy="568.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (multiturn, 18 answers): $0.0099</title></circle>
-<circle class="s1" cx="338.1" cy="567.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (multiturn, 18 answers): $0.0099</title></circle>
-<circle class="s1" cx="360.9" cy="570.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 multiturn ff4d5612 (multiturn, 21 answers): $0.0097</title></circle>
-<circle class="s1" cx="372.3" cy="569.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): $0.0098</title></circle>
-<circle class="s1" cx="383.7" cy="571.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): $0.0096</title></circle>
-<circle class="s1" cx="418.0" cy="569.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 multiturn f6a61205 (multiturn, 22 answers): $0.0097</title></circle>
-<circle class="s1" cx="634.7" cy="550.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn 7142b895 (multiturn, 22 answers): $0.0112</title></circle>
-<circle class="s1" cx="646.1" cy="550.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn dd326013 (multiturn, 22 answers): $0.0113</title></circle>
-<circle class="s1" cx="668.9" cy="551.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 22 answers): $0.0112</title></circle>
-<circle class="s1" cx="691.8" cy="550.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 24 answers): $0.0113</title></circle>
-<circle class="s1" cx="726.0" cy="548.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 multiturn dd326013 (multiturn, 27 answers): $0.0114</title></circle>
-<circle class="s1" cx="771.6" cy="545.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 20c6301d (multiturn, 29 answers): $0.0116</title></circle>
-<circle class="s1" cx="805.8" cy="537.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 099eb3e4 (multiturn, 29 answers): $0.0123</title></circle>
-<circle class="s1" cx="828.7" cy="542.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn a774a894 (multiturn, 29 answers): $0.0119</title></circle>
-<circle class="s1" cx="862.9" cy="538.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 multiturn a94aeead (multiturn, 29 answers): $0.0123</title></circle>
-<text class="t2" font-size="10" transform="translate(75.7,722) rotate(45)">09-11 e2e local-route</text>
-<text class="t2" font-size="10" transform="translate(87.1,722) rotate(45)">09-11 e2e local-route r2</text>
-<text class="t2" font-size="10" transform="translate(98.5,722) rotate(45)">10-16 model pass 1</text>
-<text class="t2" font-size="10" transform="translate(109.9,722) rotate(45)">10-19 baseline</text>
-<text class="t2" font-size="10" transform="translate(121.3,722) rotate(45)">10-19 baseline</text>
-<text class="t2" font-size="10" transform="translate(132.7,722) rotate(45)">10-20 kb-r1</text>
-<text class="t2" font-size="10" transform="translate(144.2,722) rotate(45)">10-20 kb-r1</text>
-<text class="t2" font-size="10" transform="translate(155.6,722) rotate(45)">10-21 kb-r2</text>
-<text class="t2" font-size="10" transform="translate(167.0,722) rotate(45)">10-21 kb-r2</text>
-<text class="t2" font-size="10" transform="translate(178.4,722) rotate(45)">10-21 kb-r3</text>
-<text class="t2" font-size="10" transform="translate(189.8,722) rotate(45)">10-21 kb-r3</text>
-<text class="t2" font-size="10" transform="translate(201.2,722) rotate(45)">10-21 labelled-ab60</text>
-<text class="t2" font-size="10" transform="translate(212.6,722) rotate(45)">10-21 labelled-ab60</text>
-<text class="t2" font-size="10" transform="translate(224.0,722) rotate(45)">10-21 oldprompt-newkb</text>
-<text class="t2" font-size="10" transform="translate(235.4,722) rotate(45)">10-21 oldprompt-newkb</text>
-<text class="t2" font-size="10" transform="translate(246.8,722) rotate(45)">10-22 labelled-f138</text>
-<text class="t2" font-size="10" transform="translate(258.2,722) rotate(45)">10-22 labelled-f138</text>
-<text class="t2" font-size="10" transform="translate(269.6,722) rotate(45)">10-22 variant-A</text>
-<text class="t2" font-size="10" transform="translate(281.1,722) rotate(45)">10-22 variant-C</text>
-<text class="t2" font-size="10" transform="translate(292.5,722) rotate(45)">10-22 hybrid-ff4d</text>
-<text class="t2" font-size="10" transform="translate(303.9,722) rotate(45)">10-22 hybrid-ff4d</text>
-<text class="t2" font-size="10" transform="translate(315.3,722) rotate(45)">10-22 hybrid-ff4d r2</text>
-<text class="t2" font-size="10" transform="translate(326.7,722) rotate(45)">10-22 re-decide ff4d</text>
-<text class="t2" font-size="10" transform="translate(338.1,722) rotate(45)">10-22 re-decide ff4d</text>
-<text class="t2" font-size="10" transform="translate(349.5,722) rotate(45)">10-30 ff4d5612 labelled</text>
-<text class="t2" font-size="10" transform="translate(360.9,722) rotate(45)">10-30 multiturn ff4d5612</text>
-<text class="t2" font-size="10" transform="translate(372.3,722) rotate(45)">11-01 multiturn ff4d5612</text>
-<text class="t2" font-size="10" transform="translate(383.7,722) rotate(45)">11-01 multiturn ff4d5612</text>
-<text class="t2" font-size="10" transform="translate(395.1,722) rotate(45)">11-02 ff4d5612 labelled</text>
-<text class="t2" font-size="10" transform="translate(406.5,722) rotate(45)">11-02 f6a61205 labelled</text>
-<text class="t2" font-size="10" transform="translate(418.0,722) rotate(45)">11-02 multiturn f6a61205</text>
-<text class="t2" font-size="10" transform="translate(429.4,722) rotate(45)">11-02 ff4d5612 labelled</text>
-<text class="t2" font-size="10" transform="translate(440.8,722) rotate(45)">11-02 f6a61205 labelled</text>
-<text class="t2" font-size="10" transform="translate(452.2,722) rotate(45)">11-02 ff4d5612 labelled</text>
-<text class="t2" font-size="10" transform="translate(463.6,722) rotate(45)">11-04 09b85beb labelled</text>
-<text class="t2" font-size="10" transform="translate(475.0,722) rotate(45)">11-04 09b85beb labelled</text>
-<text class="t2" font-size="10" transform="translate(486.4,722) rotate(45)">11-04 2fa2c4bb labelled</text>
-<text class="t2" font-size="10" transform="translate(497.8,722) rotate(45)">11-05 2fa2c4bb labelled timeline 9e1492bd</text>
-<text class="t2" font-size="10" transform="translate(509.2,722) rotate(45)">11-05 2fa2c4bb labelled</text>
-<text class="t2" font-size="10" transform="translate(520.6,722) rotate(45)">11-05 7142b895 labelled</text>
-<text class="t2" font-size="10" transform="translate(532.0,722) rotate(45)">11-05 7142b895 labelled timeline</text>
-<text class="t2" font-size="10" transform="translate(543.5,722) rotate(45)">11-05 7142b895 labelled</text>
-<text class="t2" font-size="10" transform="translate(554.9,722) rotate(45)">11-05 92397316 labelled</text>
-<text class="t2" font-size="10" transform="translate(566.3,722) rotate(45)">11-05 f6a61205 labelled</text>
-<text class="t2" font-size="10" transform="translate(577.7,722) rotate(45)">11-05 091be540 labelled</text>
-<text class="t2" font-size="10" transform="translate(589.1,722) rotate(45)">11-05 09133344 labelled</text>
-<text class="t2" font-size="10" transform="translate(600.5,722) rotate(45)">11-05 91174512 labelled</text>
-<text class="t2" font-size="10" transform="translate(611.9,722) rotate(45)">11-05 dd326013 labelled</text>
-<text class="t2" font-size="10" transform="translate(623.3,722) rotate(45)">11-05 af0b6edc labelled</text>
-<text class="t2" font-size="10" transform="translate(634.7,722) rotate(45)">11-05 multiturn 7142b895</text>
-<text class="t2" font-size="10" transform="translate(646.1,722) rotate(45)">11-05 multiturn dd326013</text>
-<text class="t2" font-size="10" transform="translate(657.5,722) rotate(45)">11-06 dd326013 labelled</text>
-<text class="t2" font-size="10" transform="translate(668.9,722) rotate(45)">11-06 multiturn dd326013</text>
-<text class="t2" font-size="10" transform="translate(680.4,722) rotate(45)">11-06 e2e dev</text>
-<text class="t2" font-size="10" transform="translate(691.8,722) rotate(45)">11-06 multiturn dd326013</text>
-<text class="t2" font-size="10" transform="translate(703.2,722) rotate(45)">11-07 dd326013 labelled</text>
-<text class="t2" font-size="10" transform="translate(714.6,722) rotate(45)">11-09 dd326013 labelled</text>
-<text class="t2" font-size="10" transform="translate(726.0,722) rotate(45)">11-09 multiturn dd326013</text>
-<text class="t2" font-size="10" transform="translate(737.4,722) rotate(45)">11-09 e2e dev</text>
-<text class="t2" font-size="10" transform="translate(748.8,722) rotate(45)">11-10 e2e dev</text>
-<text class="t2" font-size="10" transform="translate(760.2,722) rotate(45)">11-16 20c6301d labelled</text>
-<text class="t2" font-size="10" transform="translate(771.6,722) rotate(45)">11-16 multiturn 20c6301d</text>
-<text class="t2" font-size="10" transform="translate(783.0,722) rotate(45)">11-16 e2e dev</text>
-<text class="t2" font-size="10" transform="translate(794.4,722) rotate(45)">11-16 099eb3e4 labelled</text>
-<text class="t2" font-size="10" transform="translate(805.8,722) rotate(45)">11-16 multiturn 099eb3e4</text>
-<text class="t2" font-size="10" transform="translate(817.3,722) rotate(45)">11-16 a774a894 labelled</text>
-<text class="t2" font-size="10" transform="translate(828.7,722) rotate(45)">11-16 multiturn a774a894</text>
-<text class="t2" font-size="10" transform="translate(840.1,722) rotate(45)">11-16 e2e dev</text>
-<text class="t2" font-size="10" transform="translate(851.5,722) rotate(45)">11-17 a94aeead labelled</text>
-<text class="t2" font-size="10" transform="translate(862.9,722) rotate(45)">11-17 multiturn a94aeead</text>
-<text class="t2" font-size="10" transform="translate(874.3,722) rotate(45)">11-18 e2e dev</text>
+<polyline class="s0" fill="none" stroke-width="2" points="97.4,572.5 108.3,573.1 130.2,573.9 152.1,570.6 174.0,568.6 195.9,570.6 217.8,573.5 239.7,576.0 261.6,570.2 272.5,570.2 283.4,570.1 305.3,570.0 316.3,570.0 338.2,568.7 382.0,569.5 392.9,566.5 414.8,569.0 425.7,566.6 436.7,569.0 447.6,562.5 458.6,558.6 469.5,557.7 480.5,556.8 491.4,555.5 502.4,555.2 513.3,552.3 524.3,555.2 535.2,554.8 546.1,565.7 557.1,558.6 568.0,557.9 579.0,557.1 589.9,554.3 600.9,554.4 633.7,555.2 677.5,554.7 688.4,555.4 732.2,552.9 765.1,548.3 787.0,550.6 819.8,545.7 852.6,546.0" style="fill:none"/>
+<circle class="s0" cx="97.4" cy="572.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-16 model pass 1 (single, 102 answers): $0.0095</title></circle>
+<circle class="s0" cx="108.3" cy="573.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (single, 36 answers): $0.0095</title></circle>
+<circle class="s0" cx="130.2" cy="573.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (single, 36 answers): $0.0094</title></circle>
+<circle class="s0" cx="152.1" cy="570.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (single, 36 answers): $0.0097</title></circle>
+<circle class="s0" cx="174.0" cy="568.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (single, 36 answers): $0.0098</title></circle>
+<circle class="s0" cx="195.9" cy="570.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (single, 36 answers): $0.0097</title></circle>
+<circle class="s0" cx="217.8" cy="573.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (single, 36 answers): $0.0094</title></circle>
+<circle class="s0" cx="239.7" cy="576.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (single, 36 answers): $0.0092</title></circle>
+<circle class="s0" cx="261.6" cy="570.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-A (single, 36 answers): $0.0097</title></circle>
+<circle class="s0" cx="272.5" cy="570.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 variant-C (single, 36 answers): $0.0097</title></circle>
+<circle class="s0" cx="283.4" cy="570.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (single, 36 answers): $0.0097</title></circle>
+<circle class="s0" cx="305.3" cy="570.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d r2 (single, 36 answers): $0.0097</title></circle>
+<circle class="s0" cx="316.3" cy="570.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (single, 36 answers): $0.0097</title></circle>
+<circle class="s0" cx="338.2" cy="568.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 ff4d5612 labelled (single, 102 answers): $0.0098</title></circle>
+<circle class="s0" cx="382.0" cy="569.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): $0.0097</title></circle>
+<circle class="s0" cx="392.9" cy="566.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 36 answers): $0.0100</title></circle>
+<circle class="s0" cx="414.8" cy="569.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 69 answers): $0.0098</title></circle>
+<circle class="s0" cx="425.7" cy="566.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 f6a61205 labelled (single, 69 answers): $0.0100</title></circle>
+<circle class="s0" cx="436.7" cy="569.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 ff4d5612 labelled (single, 36 answers): $0.0098</title></circle>
+<circle class="s0" cx="447.6" cy="562.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): $0.0103</title></circle>
+<circle class="s0" cx="458.6" cy="558.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 09b85beb labelled (single, 36 answers): $0.0106</title></circle>
+<circle class="s0" cx="469.5" cy="557.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-04 2fa2c4bb labelled (single, 36 answers): $0.0107</title></circle>
+<circle class="s0" cx="480.5" cy="556.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled timeline 9e1492bd (single, 18 answers): $0.0108</title></circle>
+<circle class="s0" cx="491.4" cy="555.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 2fa2c4bb labelled (single, 36 answers): $0.0109</title></circle>
+<circle class="s0" cx="502.4" cy="555.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): $0.0109</title></circle>
+<circle class="s0" cx="513.3" cy="552.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled timeline (single, 6 answers): $0.0111</title></circle>
+<circle class="s0" cx="524.3" cy="555.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 7142b895 labelled (single, 36 answers): $0.0109</title></circle>
+<circle class="s0" cx="535.2" cy="554.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 92397316 labelled (single, 36 answers): $0.0109</title></circle>
+<circle class="s0" cx="546.1" cy="565.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 f6a61205 labelled (single, 36 answers): $0.0100</title></circle>
+<circle class="s0" cx="557.1" cy="558.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 091be540 labelled (single, 36 answers): $0.0106</title></circle>
+<circle class="s0" cx="568.0" cy="557.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 09133344 labelled (single, 36 answers): $0.0107</title></circle>
+<circle class="s0" cx="579.0" cy="557.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 91174512 labelled (single, 36 answers): $0.0107</title></circle>
+<circle class="s0" cx="589.9" cy="554.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 dd326013 labelled (single, 36 answers): $0.0110</title></circle>
+<circle class="s0" cx="600.9" cy="554.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 af0b6edc labelled (single, 36 answers): $0.0109</title></circle>
+<circle class="s0" cx="633.7" cy="555.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 dd326013 labelled (single, 36 answers): $0.0109</title></circle>
+<circle class="s0" cx="677.5" cy="554.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-07 dd326013 labelled (single, 36 answers): $0.0109</title></circle>
+<circle class="s0" cx="688.4" cy="555.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 dd326013 labelled (single, 36 answers): $0.0109</title></circle>
+<circle class="s0" cx="732.2" cy="552.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 20c6301d labelled (single, 36 answers): $0.0111</title></circle>
+<circle class="s0" cx="765.1" cy="548.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 099eb3e4 labelled (single, 36 answers): $0.0114</title></circle>
+<circle class="s0" cx="787.0" cy="550.6" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 a774a894 labelled (single, 36 answers): $0.0112</title></circle>
+<circle class="s0" cx="819.8" cy="545.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 a94aeead labelled (single, 36 answers): $0.0116</title></circle>
+<circle class="s0" cx="852.6" cy="546.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-12-03 8bf03b08 labelled (single, 36 answers): $0.0116</title></circle>
+<polyline class="s1" fill="none" stroke-width="2" points="119.3,571.8 141.1,572.8 163.0,569.0 184.9,564.5 206.8,566.1 228.7,570.9 250.6,569.5 294.4,568.1 327.2,567.2 349.1,570.0 360.1,569.1 371.0,571.1 403.9,569.5 611.8,550.9 622.8,550.5 644.7,551.5 666.6,550.1 699.4,548.3 743.2,545.7 776.0,537.5 797.9,542.4 830.7,538.1 874.5,540.8" style="fill:none"/>
+<circle class="s1" cx="119.3" cy="571.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-19 baseline (multiturn, 17 answers): $0.0096</title></circle>
+<circle class="s1" cx="141.1" cy="572.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-20 kb-r1 (multiturn, 17 answers): $0.0095</title></circle>
+<circle class="s1" cx="163.0" cy="569.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r2 (multiturn, 18 answers): $0.0098</title></circle>
+<circle class="s1" cx="184.9" cy="564.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 kb-r3 (multiturn, 18 answers): $0.0101</title></circle>
+<circle class="s1" cx="206.8" cy="566.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 labelled-ab60 (multiturn, 18 answers): $0.0100</title></circle>
+<circle class="s1" cx="228.7" cy="570.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-21 oldprompt-newkb (multiturn, 19 answers): $0.0096</title></circle>
+<circle class="s1" cx="250.6" cy="569.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 labelled-f138 (multiturn, 18 answers): $0.0097</title></circle>
+<circle class="s1" cx="294.4" cy="568.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 hybrid-ff4d (multiturn, 18 answers): $0.0099</title></circle>
+<circle class="s1" cx="327.2" cy="567.2" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-22 re-decide ff4d (multiturn, 18 answers): $0.0099</title></circle>
+<circle class="s1" cx="349.1" cy="570.0" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-10-30 multiturn ff4d5612 (multiturn, 21 answers): $0.0097</title></circle>
+<circle class="s1" cx="360.1" cy="569.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): $0.0098</title></circle>
+<circle class="s1" cx="371.0" cy="571.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-01 multiturn ff4d5612 (multiturn, 66 answers): $0.0096</title></circle>
+<circle class="s1" cx="403.9" cy="569.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-02 multiturn f6a61205 (multiturn, 22 answers): $0.0097</title></circle>
+<circle class="s1" cx="611.8" cy="550.9" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn 7142b895 (multiturn, 22 answers): $0.0112</title></circle>
+<circle class="s1" cx="622.8" cy="550.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-05 multiturn dd326013 (multiturn, 22 answers): $0.0113</title></circle>
+<circle class="s1" cx="644.7" cy="551.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 22 answers): $0.0112</title></circle>
+<circle class="s1" cx="666.6" cy="550.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-06 multiturn dd326013 (multiturn, 24 answers): $0.0113</title></circle>
+<circle class="s1" cx="699.4" cy="548.3" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-09 multiturn dd326013 (multiturn, 27 answers): $0.0114</title></circle>
+<circle class="s1" cx="743.2" cy="545.7" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 20c6301d (multiturn, 29 answers): $0.0116</title></circle>
+<circle class="s1" cx="776.0" cy="537.5" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn 099eb3e4 (multiturn, 29 answers): $0.0123</title></circle>
+<circle class="s1" cx="797.9" cy="542.4" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-16 multiturn a774a894 (multiturn, 29 answers): $0.0119</title></circle>
+<circle class="s1" cx="830.7" cy="538.1" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-11-17 multiturn a94aeead (multiturn, 29 answers): $0.0123</title></circle>
+<circle class="s1" cx="874.5" cy="540.8" r="4.5" stroke="#fcfcfb" stroke-width="2"><title>2026-12-03 multiturn 8bf03b08 (multiturn, 29 answers): $0.0120</title></circle>
+<text class="t2" font-size="10" transform="translate(75.5,722) rotate(45)">09-11 e2e local-route</text>
+<text class="t2" font-size="10" transform="translate(86.4,722) rotate(45)">09-11 e2e local-route r2</text>
+<text class="t2" font-size="10" transform="translate(97.4,722) rotate(45)">10-16 model pass 1</text>
+<text class="t2" font-size="10" transform="translate(108.3,722) rotate(45)">10-19 baseline</text>
+<text class="t2" font-size="10" transform="translate(119.3,722) rotate(45)">10-19 baseline</text>
+<text class="t2" font-size="10" transform="translate(130.2,722) rotate(45)">10-20 kb-r1</text>
+<text class="t2" font-size="10" transform="translate(141.1,722) rotate(45)">10-20 kb-r1</text>
+<text class="t2" font-size="10" transform="translate(152.1,722) rotate(45)">10-21 kb-r2</text>
+<text class="t2" font-size="10" transform="translate(163.0,722) rotate(45)">10-21 kb-r2</text>
+<text class="t2" font-size="10" transform="translate(174.0,722) rotate(45)">10-21 kb-r3</text>
+<text class="t2" font-size="10" transform="translate(184.9,722) rotate(45)">10-21 kb-r3</text>
+<text class="t2" font-size="10" transform="translate(195.9,722) rotate(45)">10-21 labelled-ab60</text>
+<text class="t2" font-size="10" transform="translate(206.8,722) rotate(45)">10-21 labelled-ab60</text>
+<text class="t2" font-size="10" transform="translate(217.8,722) rotate(45)">10-21 oldprompt-newkb</text>
+<text class="t2" font-size="10" transform="translate(228.7,722) rotate(45)">10-21 oldprompt-newkb</text>
+<text class="t2" font-size="10" transform="translate(239.7,722) rotate(45)">10-22 labelled-f138</text>
+<text class="t2" font-size="10" transform="translate(250.6,722) rotate(45)">10-22 labelled-f138</text>
+<text class="t2" font-size="10" transform="translate(261.6,722) rotate(45)">10-22 variant-A</text>
+<text class="t2" font-size="10" transform="translate(272.5,722) rotate(45)">10-22 variant-C</text>
+<text class="t2" font-size="10" transform="translate(283.4,722) rotate(45)">10-22 hybrid-ff4d</text>
+<text class="t2" font-size="10" transform="translate(294.4,722) rotate(45)">10-22 hybrid-ff4d</text>
+<text class="t2" font-size="10" transform="translate(305.3,722) rotate(45)">10-22 hybrid-ff4d r2</text>
+<text class="t2" font-size="10" transform="translate(316.3,722) rotate(45)">10-22 re-decide ff4d</text>
+<text class="t2" font-size="10" transform="translate(327.2,722) rotate(45)">10-22 re-decide ff4d</text>
+<text class="t2" font-size="10" transform="translate(338.2,722) rotate(45)">10-30 ff4d5612 labelled</text>
+<text class="t2" font-size="10" transform="translate(349.1,722) rotate(45)">10-30 multiturn ff4d5612</text>
+<text class="t2" font-size="10" transform="translate(360.1,722) rotate(45)">11-01 multiturn ff4d5612</text>
+<text class="t2" font-size="10" transform="translate(371.0,722) rotate(45)">11-01 multiturn ff4d5612</text>
+<text class="t2" font-size="10" transform="translate(382.0,722) rotate(45)">11-02 ff4d5612 labelled</text>
+<text class="t2" font-size="10" transform="translate(392.9,722) rotate(45)">11-02 f6a61205 labelled</text>
+<text class="t2" font-size="10" transform="translate(403.9,722) rotate(45)">11-02 multiturn f6a61205</text>
+<text class="t2" font-size="10" transform="translate(414.8,722) rotate(45)">11-02 ff4d5612 labelled</text>
+<text class="t2" font-size="10" transform="translate(425.7,722) rotate(45)">11-02 f6a61205 labelled</text>
+<text class="t2" font-size="10" transform="translate(436.7,722) rotate(45)">11-02 ff4d5612 labelled</text>
+<text class="t2" font-size="10" transform="translate(447.6,722) rotate(45)">11-04 09b85beb labelled</text>
+<text class="t2" font-size="10" transform="translate(458.6,722) rotate(45)">11-04 09b85beb labelled</text>
+<text class="t2" font-size="10" transform="translate(469.5,722) rotate(45)">11-04 2fa2c4bb labelled</text>
+<text class="t2" font-size="10" transform="translate(480.5,722) rotate(45)">11-05 2fa2c4bb labelled timeline 9e1492bd</text>
+<text class="t2" font-size="10" transform="translate(491.4,722) rotate(45)">11-05 2fa2c4bb labelled</text>
+<text class="t2" font-size="10" transform="translate(502.4,722) rotate(45)">11-05 7142b895 labelled</text>
+<text class="t2" font-size="10" transform="translate(513.3,722) rotate(45)">11-05 7142b895 labelled timeline</text>
+<text class="t2" font-size="10" transform="translate(524.3,722) rotate(45)">11-05 7142b895 labelled</text>
+<text class="t2" font-size="10" transform="translate(535.2,722) rotate(45)">11-05 92397316 labelled</text>
+<text class="t2" font-size="10" transform="translate(546.1,722) rotate(45)">11-05 f6a61205 labelled</text>
+<text class="t2" font-size="10" transform="translate(557.1,722) rotate(45)">11-05 091be540 labelled</text>
+<text class="t2" font-size="10" transform="translate(568.0,722) rotate(45)">11-05 09133344 labelled</text>
+<text class="t2" font-size="10" transform="translate(579.0,722) rotate(45)">11-05 91174512 labelled</text>
+<text class="t2" font-size="10" transform="translate(589.9,722) rotate(45)">11-05 dd326013 labelled</text>
+<text class="t2" font-size="10" transform="translate(600.9,722) rotate(45)">11-05 af0b6edc labelled</text>
+<text class="t2" font-size="10" transform="translate(611.8,722) rotate(45)">11-05 multiturn 7142b895</text>
+<text class="t2" font-size="10" transform="translate(622.8,722) rotate(45)">11-05 multiturn dd326013</text>
+<text class="t2" font-size="10" transform="translate(633.7,722) rotate(45)">11-06 dd326013 labelled</text>
+<text class="t2" font-size="10" transform="translate(644.7,722) rotate(45)">11-06 multiturn dd326013</text>
+<text class="t2" font-size="10" transform="translate(655.6,722) rotate(45)">11-06 e2e dev</text>
+<text class="t2" font-size="10" transform="translate(666.6,722) rotate(45)">11-06 multiturn dd326013</text>
+<text class="t2" font-size="10" transform="translate(677.5,722) rotate(45)">11-07 dd326013 labelled</text>
+<text class="t2" font-size="10" transform="translate(688.4,722) rotate(45)">11-09 dd326013 labelled</text>
+<text class="t2" font-size="10" transform="translate(699.4,722) rotate(45)">11-09 multiturn dd326013</text>
+<text class="t2" font-size="10" transform="translate(710.3,722) rotate(45)">11-09 e2e dev</text>
+<text class="t2" font-size="10" transform="translate(721.3,722) rotate(45)">11-10 e2e dev</text>
+<text class="t2" font-size="10" transform="translate(732.2,722) rotate(45)">11-16 20c6301d labelled</text>
+<text class="t2" font-size="10" transform="translate(743.2,722) rotate(45)">11-16 multiturn 20c6301d</text>
+<text class="t2" font-size="10" transform="translate(754.1,722) rotate(45)">11-16 e2e dev</text>
+<text class="t2" font-size="10" transform="translate(765.1,722) rotate(45)">11-16 099eb3e4 labelled</text>
+<text class="t2" font-size="10" transform="translate(776.0,722) rotate(45)">11-16 multiturn 099eb3e4</text>
+<text class="t2" font-size="10" transform="translate(787.0,722) rotate(45)">11-16 a774a894 labelled</text>
+<text class="t2" font-size="10" transform="translate(797.9,722) rotate(45)">11-16 multiturn a774a894</text>
+<text class="t2" font-size="10" transform="translate(808.9,722) rotate(45)">11-16 e2e dev</text>
+<text class="t2" font-size="10" transform="translate(819.8,722) rotate(45)">11-17 a94aeead labelled</text>
+<text class="t2" font-size="10" transform="translate(830.7,722) rotate(45)">11-17 multiturn a94aeead</text>
+<text class="t2" font-size="10" transform="translate(841.7,722) rotate(45)">11-18 e2e dev</text>
+<text class="t2" font-size="10" transform="translate(852.6,722) rotate(45)">12-03 8bf03b08 labelled</text>
+<text class="t2" font-size="10" transform="translate(863.6,722) rotate(45)">12-03 e2e dev</text>
+<text class="t2" font-size="10" transform="translate(874.5,722) rotate(45)">12-03 multiturn 8bf03b08</text>
 <circle class="s0" cx="75" cy="818" r="5"/><text class="t1" x="85" y="822">gpt-4o, single-turn</text>
 <circle class="s1" cx="265" cy="818" r="5"/><text class="t1" x="275" y="822">gpt-4o, multi-turn</text>
 <circle class="s2" cx="455" cy="818" r="5"/><text class="t1" x="465" y="822">site, end to end</text>

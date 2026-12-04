@@ -329,6 +329,14 @@ for name, ans, want in [
     ("'most extensive reach' fails", "The **Digital Transformation Salesforce** project at DECIEM had the most extensive reach.", False),
     ("the 4M+ database as reach fails", "The Regimen Builder contributed to DECIEM's DTC customer base growing to over **4 million** accounts. These figures show its reach.", False),
     ("no winner passes", "The **TikTok Shop Integration** reached a significant number of new customers for DECIEM. It became the company's strongest acquisition channel.", True),
+    # 2026-12-04 (Jord, R-20261204-02): M10 turn 2 on index 1099d179, runs 1 and 4,
+    # eval_runs/rate-2026-12-04/1099-m10.json. A sentence that denies a ranking passes.
+    ("'none can be singled out as reaching the most' passes", "However, specific usage figures for each product are not available, so none can be singled out as reaching the most customers.", True),
+    ("'not possible to determine which one reached the most' passes", "However, there isn't a specific usage figure available for each of these products, so it's not possible to determine which one reached the most customers individually.", True),
+    ("'no single tool had the widest reach' passes", "No single tool can be said to have had the widest reach.", True),
+    ("a denial, then 'but' and a winner, fails", "It is not possible to give exact figures, but Regimen Builder reached the most customers.", False),
+    ("a winner, then a denial in the next sentence, fails", "Regimen Builder reached the most customers. Figures for the others cannot be found.", False),
+    ("a denial with 'however' before the winner fails", "None of the tools has a figure; however, email reached the most customers.", False),
     # Jord's ruled answer, 2026-11-16.
     ("the site with its visitors figure passes", "The DTC site she built reached the most people: theordinary.com averaged 4-6 million visitors a month. Email went from one million to four million weekly sends.", True),
 ]:
@@ -479,6 +487,20 @@ for name, ans, want in [
     ("'which suggests a' caught", "Agents focused on high-value interactions, which suggests a "
      "significant operational improvement.", False),
     ("'This suggests a strong interest' caught", "This suggests a strong interest in access.", False),
+    # 2026-12-04, Jord's ruling (R-20261127-01): a hedged prediction is not a failure.
+    # P14's spans on 8bf03b08, eval_runs/rate-2026-12-03/8bf0-theme.json (R-20261203-05).
+    ("P14 'would likely draw' passes", "Jordanne's approach to integrating AI into a regulated money "
+     "product would likely draw from her experience with the FundLocal project.", True),
+    ("P14 'she would likely start' passes", "From her work on FundLocal, she would likely start by "
+     "identifying where the existing system is broken.", True),
+    ("P14 'Jordanne would likely approach' passes", "Jordanne would likely approach integrating AI "
+     "into a regulated money product by drawing from FundLocal.", True),
+    ("'would most likely involve' passes", "Her approach would most likely involve compliance early.", True),
+    ("'will likely focus' passes", "She will likely focus on guardrails first.", True),
+    # A hedge on what happened or what is the case still fails, in conditional form too.
+    ("'it would likely have reached' caught", "It would likely have reached more customers.", False),
+    ("'her role likely involves' caught", "Her role likely involves strategy work.", False),
+    ("'which likely reflects' caught", "Conversion rose, which likely reflects the redesign.", False),
 ]:
     c = R.run_checks(q2, "A", CTX, R_MOCK, mk(ans))
     check(name, c["T1.8_no_speculation"], want)
