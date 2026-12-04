@@ -161,9 +161,16 @@ SPECULATION_RE = re.compile(
     # 3,940 stored answers, all hedged inferences; "The data suggests" still passes.
     r"|\b(?:which|this|that)\s+(?:also\s+)?suggests?\b"
     r"|"
+    # 2026-12-04 (Jord's ruling of 2026-11-27, R-20261127-01, confirmed 2026-12-03 at the
+    # v1.19 gate): a hedged prediction is not a failure; a hedge on a claim about what
+    # happened or what is the case still is. So "she would likely start by…" and "would
+    # likely draw from…" pass (P14 hedged 5 of 5 on 8bf03b08, R-20261203-05), and "would
+    # likely have owned" (a past claim in conditional form) still fails.
     r"\b(?:jordanne|she|her work|her role|this role|the role|it|they|which|this)\s+"
-    r"(?:(?:would|will|is|was|has|had)\s+)?(?:most\s+)?(?:likely|probably|presumably)\b"
-    r"|\blikely (?:to )?(?:focus|involv|includ|cover|span|centr|draw|leverag|enta|requir|reflect)\w*"
+    r"(?:(?:(?:is|was|has|had)\s+)?(?:most\s+)?(?:likely|probably|presumably)\b"
+    r"|(?:would|will)\s+(?:most\s+)?(?:likely|probably|presumably)\s+have\b)"
+    r"|(?<!\bwould )(?<!\bwill )(?<!\bwould most )(?<!\bwill most )"
+    r"\blikely (?:to )?(?:focus|involv|includ|cover|span|centr|draw|leverag|enta|requir|reflect)\w*"
     r"|(?<!\bas )(?<!\bmore )(?<!\bmost )(?<!\bless )(?<!\bwould )(?<!\bwill )"
     r"\b(?:likely|probably|presumably)\s+(?:\w+ed|reached|drove|grew|made|had|led|won|built|brought"
     r"|saw|took|was|were|did)\b",

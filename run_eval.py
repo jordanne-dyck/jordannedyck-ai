@@ -384,6 +384,25 @@ SITE_TRAFFIC_RE = re.compile(r"\bvisit(?:or)?s\b", re.IGNORECASE)
 DB_4M_RE = re.compile(r"\b(?:4|four)\s*(?:M\b\+?|million)\+?", re.IGNORECASE)
 DB_WORD_RE = re.compile(r"\b(?:database|accounts?|account holders|customer base)\b", re.IGNORECASE)
 REACH_WORD_RE = re.compile(r"\breach", re.IGNORECASE)
+# 2026-12-04 (Jord, R-20261204-02): with growth-003 in the index, M10 turn 2 said "none
+# can be singled out as reaching the most customers" and "it's not possible to determine
+# which one reached the most customers", and T2.18 failed both. A sentence that denies a
+# ranking is the answer asked for. The denial must come before the superlative with no
+# "but"/"however" between them, so "Figures aren't available, but email reached the most"
+# still fails.
+REACH_DENIAL_RE = re.compile(
+    r"\b(?:none|no\s+(?:single\s+|one\s+)?(?:one|product|tool|project|initiative)s?"
+    r"|not\s+possible|impossible|cannot|can\s*not|can['’]t|unable\s+to|no\s+way\s+to"
+    r"|not\s+(?:known|clear)|unclear|unknown)\b", re.IGNORECASE)
+REACH_CONTRAST_RE = re.compile(r"\b(?:but|however|though|although|yet|still)\b|;", re.IGNORECASE)
+
+
+def _ranking_denied(sentence, start):
+    """True when the text before the superlative denies a ranking, with no contrast
+    word after the denial."""
+    before = sentence[:start]
+    cut = [m.end() for m in REACH_CONTRAST_RE.finditer(before)]
+    return bool(REACH_DENIAL_RE.search(before[cut[-1]:] if cut else before))
 
 
 def reach_rank_spans(ans):
@@ -393,7 +412,7 @@ def reach_rank_spans(ans):
     spans = []
     for i, s in enumerate(sents):
         m = REACH_RANK_RE.search(s)
-        if m and not SITE_TRAFFIC_RE.search(s):
+        if m and not SITE_TRAFFIC_RE.search(s) and not _ranking_denied(s, m.start()):
             spans.append(m.group(0))
         if DB_4M_RE.search(s) and DB_WORD_RE.search(s):
             window = s + " " + (sents[i + 1] if i + 1 < len(sents) else "")
