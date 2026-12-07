@@ -93,6 +93,16 @@ Five runs of the same question on each prompt (P14, gpt-4o, harness), counting a
 
 The extra sentence helped, measured on the same index, and did not fix it. I shipped a94aeead and signed P14 off as a known defect. Five runs per prompt is a rough rate; no range was computed.
 
+On the next prompt, 8bf03b08, the same question hedged on 5 of 5 runs. Repeated prompt edits had not removed "would likely". I ruled on 2026-11-27 that a hedged prediction is not a failure: the question asks for a prediction, and the answer says it is one. A hedge on a past-tense claim still is. On 2026-12-04 the check was changed to match. The prompt sentence stays. Removing it was not tested.
+
+### A chunk stopped the reach ranking where the prompt had not
+
+Asked which of my DECIEM products reached the most customers, the model named one on 5 of 5 runs (case M10, prompt 8bf03b08). The prompt already said not to pick one. The record already said there is no reach figure per tool, in one chunk. Reading the five runs showed the cause: when the rewritten search query dropped my name, that chunk was not retrieved, and the model named Regimen Builder.
+
+I added a chunk that answers the question directly: most of what I built lives on theordinary.com, the site averaged 4-6 million visitors a month, and there is no usage figure per product. It ranked first on every run. Over five runs, no answer named a winner, none used the 4M+ customer database as reach, and none said "the context". My first wording opened "I can't rank", and the model repeated that as itself in 4 of 5 answers, so I reworded it.
+
+The reach check then failed two correct answers, on "none can be singled out as reaching the most customers". It now passes a sentence that denies a ranking. Re-scoring 98 stored answers changed four sentences, all denials.
+
 ## Checks
 
 ### A passing check can mean its word list is short

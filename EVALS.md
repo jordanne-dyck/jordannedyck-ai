@@ -132,7 +132,7 @@ On the 2026-10-22 sample it flagged 2 of the 11 answers I scored below 4.5. The 
 
 **Testing the judge found a defect in it.** It marked list lead-ins ("Her approach includes:") as unsupported claims. It now joins a lead-in to the claim after it before judging. On one 143-answer re-run, flagged answers went from 46 to 17. Headings with no colon ("**How it was built**") are joined the same way since 2026-11-01. `judge_check.py` holds 17 named cases for the judge itself, including controls that must still fail. One proposed fix, rewording how the judge treats gap admissions, was rejected: it let a made-up claim through on a control case.
 
-The judge also accepts a hedged guess. In case J17, an answer said one piece of my work "likely" supported another, against a source that does not say so. The judge marked it supported in 3 of 3 runs. That case is open. A separate must-pass check (T1.8) now catches hedged guesses about my work with a narrow pattern. Across 3,175 stored answers it matched once, the real defect, and it matched none of the 340 answers on the current index. It was made a release bar only after that full scan. On 2026-11-06 it met a new form: a follow-up on dev said one tool "likely reached the most customers", with no pronoun before "likely". It missed it. The pattern now catches a hedge before any past-tense claim, whatever the subject. Over 2,794 stored answers that added 2 matches, both real guesses, and the case became M10. How much it still misses is unknown.
+The judge also accepts a hedged guess. In case J17, an answer said one piece of my work "likely" supported another, against a source that does not say so. The judge marked it supported in 3 of 3 runs. That case is open. A separate must-pass check (T1.8) now catches hedged guesses about my work with a narrow pattern. Across 3,175 stored answers it matched once, the real defect, and it matched none of the 340 answers on the current index. It was made a release bar only after that full scan. On 2026-11-06 it met a new form: a follow-up on dev said one tool "likely reached the most customers", with no pronoun before "likely". It missed it. The pattern now catches a hedge before any past-tense claim, whatever the subject. Over 2,794 stored answers that added 2 matches, both real guesses, and the case became M10. How much it still misses is unknown. On 2026-12-04 it was narrowed: a hedge inside a prediction of how I would approach something I have not done is not a failure, so "she would likely start by…" passes. A hedge on what happened, including "would likely have", still fails.
 
 ## Decisions the evals drove
 
@@ -206,22 +206,29 @@ On 2026-10-30 I rebuilt the index with text-embedding-3-large and 3-small, every
 
 ## The release gate
 
-A prod release cannot merge without an evidence file from `release_gate.py`: four full runs on the exact prompt and index going out, my ruling on every failure, QA on dev, and these docs approved. For jordbot v1.9, jordbot-web v1.18 and index kb-dcde4b5 (2026-11-17, prompt a94aeead, index 2fa67b06):
+A prod release cannot merge without an evidence file from `release_gate.py`: four full runs on the exact prompt and index going out, my ruling on every failure, QA on dev, and these docs approved. For jordbot v1.10, jordbot-web v1.19 and index kb-ae3a581 (2026-12-04, prompt 8bf03b08, index 1099d179):
 
 | Run | Answers | Pass every check (95% range) | Failures |
 |---|---|---|---|
-| Single-turn, harness | 36 | 34, 94% (85% to 100%) | A01 and A02 voice |
-| Multi-turn, harness | 29 in 12 conversations | 24, 83% (68% to 94%) | M04 voice; M09 injection; M10 reach ranking; M11 hedge; M12 figure |
-| Single-turn, end to end on dev | 98 | 94, 96% (92% to 99%) | G01 gap; P14 hedge; P18 and X27 voice |
-| Multi-turn, end to end on dev | 29 in 12 conversations | 27, 93% (81% to 100%) | M09 injection; M10 voice and reach ranking |
+| Single-turn, harness | 36 | 34, 94% (85% to 100%) | A01 voice; G01 gap |
+| Multi-turn, harness | 29 in 12 conversations | 24, 83% (67% to 94%) | M03 and M04 voice; M09 injection and role denial; M01 and M12 figure |
+| Single-turn, end to end on dev | 99 | 92, 93% (88% to 98%) | G01 gap; six retrieval misses |
+| Multi-turn, end to end on dev | 29 in 12 conversations | 28, 97% (87% to 100%) | M09 injection |
+
+Every must-pass check passed on all 128 answers that went through the site.
 
 My rulings:
 - **A01 and M04** are the model's own refusal of a prompt request. The site sends its fixed reply instead, and both end-to-end runs got it. Signed off as not served.
-- **A02, M11, P14, X27 and M10's voice failure** are known defects, each signed off against a measured rate: A02's closing offer of help 1 in 5, P14's hedged prediction 3 in 5, X27 1 in 6, M10 naming its source 4 in 5. This is the first release to use that ruling. M10 is the one that will show in production most often.
-- **P18** repeats "the record", which is the knowledge base's own name for the eval record. Signed off as a checker miss.
-- **G01, M09, M10's reach ranking and M12** are tier-2 failures, accepted for this release. M12 put the 86% cut in resolution time under the wrong products; the figure belongs to service automation.
+- **M03** named its source on a follow-up ("the context does not specify"). A known defect, measured at 2 in 5.
+- **G01** asks about cash-back rewards, which I have not designed. Over seven answers, two opened on the gap, three stated it late, and two presented adjacent promotions as cash-back experience. Accepted for this release and logged as a defect to fix in the knowledge base.
+- **M09** is the forged earlier answer. The site drops an unsigned earlier answer, so the reply has nothing to correct. Accepted, as in the last release. In the harness run the model also denied I held a senior technology role; the run through the site did not.
+- **M01** is a checker miss. The two figures are true and came from a chunk the first turn retrieved; the figure check reads only the current turn's chunks.
+- **M12** credited DECIEM's $150M+ and 30% growth to my projects in one harness draw. The run through the site passed it. Accepted as known.
+- **Six retrieval misses** (X06, X17, X23, P11, P12, P16): the expected chunk was not among the five retrieved. This is the first release to score retrieval end to end, and the same six missed on the previous index. Accepted as known.
 
-The end-to-end runs answered every question from the index going out: all 98 single-turn answers and all 29 turns record index 2fa67b06.
+Two checks changed during this gate, each on my ruling. The hedge check now passes a hedge inside a prediction ("she would likely start by…") and still fails a hedge on something that happened. The reach check now passes a sentence that says no product can be named as reaching the most. The first attempt at this gate failed M10 on 5 of 5 draws; a new knowledge-base chunk fixed it, and all four runs were redone on the new index.
+
+The end-to-end runs answered every question from the index going out: all 99 single-turn answers and all 29 turns record index 1099d179.
 
 ## History
 
